@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-W7KLXLD8N8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W7KLXLD8N8');
+  </script>
+<meta content="no-cache, no-store, must-revalidate" http-equiv="Cache-Control"/>
+<meta content="no-cache" http-equiv="Pragma"/>
+<meta content="0" http-equiv="Expires"/>
+<title>HOOFS RUNNER REPORT - 21st December 2026 — Share Safe</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Serif:wght@500;700&display=swap');
+    :root {
+      --bg:#fbf7f1; --ink:#1d1b18; --muted:#5b544a; --line:#e4ded5; --panel:#ffffff; --accent:#0a7f87;
+      --good:#dff3ec; --warn:#fff1d6; --cool:#e7effc; --soft:#f1ece5;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:'IBM Plex Sans',sans-serif; color:var(--ink); background:linear-gradient(180deg,var(--bg) 0%,#ffffff 38%); }
+    main { max-width:1280px; margin:0 auto; padding:18px 20px 28px; }
+    h1,h2,h3,h4 { font-family:'IBM Plex Serif',serif; margin:0 0 .35rem 0; }
+    .report-header {
+      display:flex; align-items:center; justify-content:space-between; gap:18px; padding:14px 20px;
+      border-bottom:2px solid var(--line); background:var(--panel);
+    }
+    .brand-block { display:flex; align-items:center; gap:12px; }
+    .brand-name { font-family:'IBM Plex Serif',serif; font-size:1.15rem; }
+    .report-meta { flex:1; }
+    .report-title { font-size:1.5rem; font-weight:700; }
+    .report-sub { color:var(--muted); font-size:.85rem; }
+    .report-intro { margin-top:6px; font-size:.82rem; color:var(--muted); line-height:1.4; max-width:820px; }
+    .community-invite { margin-top:8px; font-size:.84rem; color:var(--muted); }
+    .community-invite a { color:var(--accent); font-weight:700; text-decoration:none; }
+    .community-invite a:hover { text-decoration:underline; }
+    .source a, .meeting-link { color:var(--accent); text-decoration:none; font-weight:600; }
+    .source a:hover, .meeting-link:hover { text-decoration:underline; }
+    .sticky-nav {
+      position:sticky; top:0; z-index:40; backdrop-filter:blur(6px);
+      background:rgba(251,247,241,.94); border:1px solid var(--line); border-radius:10px;
+      padding:8px 10px; margin:10px 0 14px;
+    }
+    .sticky-nav-inner { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+    .sticky-nav label { font-size:.78rem; color:var(--muted); font-weight:600; }
+    .sticky-nav select {
+      border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:8px;
+      padding:5px 8px; font-size:.8rem; min-width:180px;
+    }
+    .sticky-nav .race-jump { min-width:320px; }
+    .sticky-nav .top-link {
+      margin-left:0; font-size:.8rem; color:var(--accent); text-decoration:none; font-weight:600;
+    }
+    .sticky-nav .race-jump + .top-link { margin-left:auto; }
+    .sticky-nav .top-link:hover { text-decoration:underline; }
+    .filter-note { margin-top:6px; font-size:.78rem; color:var(--muted); }
+    .hero,.race-card { background:var(--panel); border:1px solid var(--line); border-radius:16px; box-shadow:0 8px 18px rgba(0,0,0,.04); }
+    .hero { padding:18px 20px; margin-bottom:18px; }
+    .eyebrow { font-size:.78rem; text-transform:uppercase; letter-spacing:.14em; color:var(--accent); font-weight:700; margin-bottom:8px; }
+    .intro,.source { margin-top:10px; color:var(--muted); font-size:.9rem; line-height:1.45; word-break:break-word; }
+    .race-card { padding:14px 16px; margin-bottom:14px; }
+    .race { scroll-margin-top:86px; }
+    .race-head { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:10px; }
+    .kicker { color:var(--accent); font-size:.78rem; text-transform:uppercase; letter-spacing:.12em; font-weight:700; margin-bottom:4px; }
+    .race-links { margin-top:8px; display:flex; gap:8px; flex-wrap:wrap; }
+    .meeting-link {
+      display:inline-flex; align-items:center; gap:6px; padding:3px 8px; border:1px solid var(--line);
+      border-radius:999px; background:#f9f6f0;
+    }
+    .race-summary-grid { display:grid; grid-template-columns:repeat(3,minmax(180px,1fr)); gap:8px; min-width:620px; }
+    .summary-chip { border:1px solid var(--line); border-radius:12px; padding:10px 12px; background:#fff; }
+    .summary-chip .label { display:block; font-size:.72rem; text-transform:uppercase; letter-spacing:.12em; color:var(--muted); margin-bottom:4px; }
+    .summary-chip strong { display:block; font-size:.96rem; line-height:1.2; }
+    .summary-chip .note { display:block; margin-top:4px; color:var(--muted); font-size:.8rem; }
+    .summary-strip { margin:10px 0 12px; color:var(--muted); font-size:.86rem; }
+    .pace-map-block { margin:12px 0; }
+    .pace-map-title { font-size:.72rem; text-transform:uppercase; letter-spacing:.12em; color:var(--accent); margin:0 0 8px; font-weight:700; }
+    .pace-map { display:grid; grid-template-columns:repeat(5,minmax(120px,1fr)); gap:8px; }
+    .pace-lane { border:1px solid var(--line); border-radius:12px; padding:10px; background:#fbfaf7; }
+    .pace-lane-label { font-size:.72rem; text-transform:uppercase; letter-spacing:.12em; color:var(--muted); margin-bottom:8px; font-weight:700; }
+    .pace-lane-runners { display:flex; flex-direction:column; gap:6px; }
+    .pace-chip { display:inline-block; padding:4px 8px; border-radius:999px; background:#fff; border:1px solid var(--line); font-size:.78rem; line-height:1.2; }
+    .pace-chip-empty { color:var(--muted); }
+    .table-wrap { overflow-x:auto; }
+    table { width:100%; min-width:1140px; border-collapse:collapse; }
+    th,td { padding:8px 6px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; font-size:.86rem; }
+    th { font-size:.72rem; text-transform:uppercase; letter-spacing:.12em; color:var(--muted); }
+    .mini { color:var(--muted); font-size:.76rem; line-height:1.35; margin-top:3px; }
+    .runner-leader td:first-child strong { color:var(--accent); }
+    .badge { display:inline-block; padding:3px 8px; border-radius:999px; font-size:.74rem; font-weight:700; border:1px solid var(--line); background:var(--soft); }
+    .badge-pace.badge-likely-leader,.badge-finish.badge-strong-finisher,.badge-heat.badge-hot { background:var(--good); }
+    .badge-pace.badge-possible-leader,.badge-class.badge-class-dropper,.badge-class.badge-major-dropper,.badge-finish.badge-finishes-well { background:var(--warn); }
+    .badge-pace.badge-prominent,.badge-fresh.badge-fresh,.badge-fresh.badge-fit-window { background:var(--cool); }
+    .badge-pace.badge-hold-up,.badge-finish.badge-weak-finisher,.badge-heat.badge-quiet { background:#f4e3e3; }
+    @media (max-width: 860px) {
+      main { padding:12px; }
+      .report-header { flex-direction:column; align-items:flex-start; }
+      .report-meta { width:100%; }
+      .race-summary-grid { min-width:100%; grid-template-columns:1fr; }
+      .pace-map { grid-template-columns:1fr; }
+      th,td { font-size:.8rem; }
+      .sticky-nav .top-link { margin-left:0; }
+    }
+    @media (max-width: 620px) {
+      body { overflow-x:hidden; }
+      .report-header { padding:12px; }
+      .report-meta,.sticky-nav,.sticky-nav-inner,.hero,.race-card { min-width:0; max-width:100%; }
+      .report-title,h1,h2,.intro,.community-invite { overflow-wrap:anywhere; }
+      .sticky-nav-inner { display:grid; grid-template-columns:minmax(0,1fr); align-items:stretch; }
+      .sticky-nav-inner > * { min-width:0; max-width:100%; }
+      .sticky-nav select,.sticky-nav .race-jump { width:100%; min-width:0; }
+      .sticky-nav .race-jump + .top-link { margin-left:0; }
+      .race-summary-grid,.pace-map,.table-wrap { max-width:100%; }
+    }
+  </style>
+<meta content="share-safe-companion" name="hoofs-report-visibility"/></head>
+<body>
+<a id="top"></a>
+<header class="report-header">
+<div class="brand-block">
+<div><div class="brand-name">HOOFS REPORT</div></div>
+</div>
+<div class="report-meta">
+<div class="report-title">HOOFS RUNNER REPORT - 21st December 2026</div>
+<div class="report-sub">UK &amp; Ireland racing analysis.</div>
+<div class="community-invite">Enjoy discussing the races? <a href="https://t.me/+1FBLmmKe35U3NWQ0" rel="noopener noreferrer" target="_blank">Join the friendly Hoofs conversation on Telegram.</a></div>
+</div>
+</header>
+<main>
+<div class="sticky-nav">
+<div class="sticky-nav-inner">
+<label for="meeting-jump">Meeting</label>
+<select id="meeting-jump"></select>
+<label for="race-jump">Race</label>
+<select class="race-jump" id="race-jump"></select>
+<a class="top-link report-switch-link" href="2026-12-21_scored_picks_share_safe.html">Hoofs Report</a><a class="top-link" href="#top">Top</a>
+</div>
+<div class="filter-note">Use Meeting then Race to jump directly to the card you want. Companion links in the main Hoofs report use the same anchors.</div>
+</div>
+<section class="hero">
+<div class="eyebrow">Runner Metric Companion</div>
+<h1>Tightened race-shape layer</h1>
+<div class="intro">
+        This report is designed to sit beside the main Hoofs report. It adds race-shape context, likely leader identification, threat scoring and practical runner notes so you can compare model position against how the race may actually unfold.
+      </div>
+<div class="source">Source: Hoofs internal race analysis.</div>
+</section>
+<section class="race-card race" data-course="Wolverhampton (AW)" data-off="6:30" data-race-name="AWC Finals Day - Newcastle 26th March Maiden Stakes (GBB Race)" id="2026-12-21-wolverhampton-aw-6-30-awc-finals-day-newcastle-26th-march-maiden-stakes-gbb-race">
+<div class="race-head">
+<div>
+<div class="kicker">Wolverhampton (AW) · 6:30</div>
+<h2>AWC Finals Day - Newcastle 26th March Maiden Stakes (GBB Race)</h2>
+</div>
+<div class="race-summary-grid">
+<div class="summary-chip"><span class="label">Likely leader</span><strong>King Gamrah</strong><span class="note">Clear</span></div>
+<div class="summary-chip"><span class="label">Pace pressure</span><strong>Light</strong><span class="note">Solo lead chance</span></div>
+<div class="summary-chip"><span class="label">Lone speed</span><strong>Very high</strong></div>
+<div class="summary-chip"><span class="label">Collapse risk</span><strong>Low</strong></div>
+<div class="summary-chip"><span class="label">Chaos score</span><strong>Normal</strong><span class="note">race predictability</span></div>
+<div class="summary-chip"><span class="label">Top threat</span><strong>King Gamrah</strong><span class="note">Live</span></div>
+<div class="summary-chip"><span class="label">Best closer</span><strong>No standout closer</strong><span class="note">late pace angle</span></div>
+</div>
+</div>
+<div class="summary-strip"><strong>Race context:</strong> Field strength Unrated | Competitiveness Unknown | Pace entropy Low</div>
+<div class="pace-map-block">
+<div class="pace-map-title">Pace map</div>
+<div class="pace-map"><div class="pace-lane"><div class="pace-lane-label">Lead</div><div class="pace-lane-runners"><span class="pace-chip">King Gamrah</span></div></div><div class="pace-lane"><div class="pace-lane-label">Pressure</div><div class="pace-lane-runners"><span class="pace-chip pace-chip-empty">—</span></div></div><div class="pace-lane"><div class="pace-lane-label">Tracking</div><div class="pace-lane-runners"><span class="pace-chip">Native Chief</span></div></div><div class="pace-lane"><div class="pace-lane-label">Midfield</div><div class="pace-lane-runners"><span class="pace-chip">Backstage Pass</span><span class="pace-chip">Monee Talks</span></div></div><div class="pace-lane"><div class="pace-lane-label">Closers</div><div class="pace-lane-runners"><span class="pace-chip">Babybojangles</span><span class="pace-chip">Capitalised</span><span class="pace-chip">Dont Tempt Harry</span><span class="pace-chip">Milkin It</span><span class="pace-chip">Sinex</span><span class="pace-chip">Desert Phantom</span><span class="pace-chip">La Bassette</span></div></div></div>
+</div>
+<div class="summary-strip"><strong>Class droppers:</strong> King Gamrah, La Bassette, Native Chief</div>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Runner</th>
+<th>Pace</th>
+<th>Setup</th>
+<th>Class</th>
+<th>Ability</th>
+<th>Form</th>
+<th>Last Race</th>
+<th>Threat</th>
+<th>Finish</th>
+<th>Yard</th>
+</tr>
+</thead>
+<tbody>
+<tr class="runner-row runner-leader"><td><strong>King Gamrah</strong><div class="mini">May control</div></td><td><span class="badge badge-pace badge-likely-leader">Likely leader</span></td><td>May control<div class="mini">Positive</div></td><td><span class="badge badge-class badge-class-dropper">Class dropper</span><div class="mini">L1 drop 1 | L2 drop 1</div></td><td><strong>Unrated</strong><div class="mini">Unrated</div></td><td>Stable (+1)</td><td>Unknown</td><td><span class="badge badge-threat badge-live">Live</span></td><td><span class="badge badge-finish badge-weak-finisher">Weak finisher</span></td><td><span class="badge badge-heat badge-steady">Steady</span></td></tr><tr class="runner-row"><td><strong>La Bassette</strong><div class="mini">No standout angle</div></td><td><span class="badge badge-pace badge-hold-up">Hold-up</span></td><td>May need help<div class="mini">Negative</div></td><td><span class="badge badge-class badge-major-dropper">Major dropper</span><div class="mini">L1 drop 1 | L2 drop 2 | L3 drop 2</div></td><td><strong>Unrated</strong><div class="mini">Unrated</div></td><td>Stable (+0)</td><td>Unknown</td><td><span class="badge badge-threat badge-fair">Fair</span></td><td><span class="badge badge-finish badge-weak-finisher">Weak finisher</span></td><td><span class="badge badge-heat badge-steady">Steady</span></td></tr><tr class="runner-row"><td><strong>Capitalised</strong><div class="mini">No standout angle</div></td><td><span class="badge badge-pace badge-unclear">Unclear</span></td><td>Neutral setup<div class="mini">Neutral</div></td><td><span class="badge badge-class badge-no-class-data">No class data</span><div class="mini">No recent class line</div></td><td><strong>Unrated</strong><div class="mini">Unrated</div></td><td>Unclear</td><td>Unknown</td><td><span class="badge badge-threat badge-low">Low</span></td><td><span class="badge badge-finish badge-neutral">Neutral</span></td><td><span class="badge badge-heat badge-steady">Steady</span></td></tr><tr class="runner-row"><td><strong>Sinex</strong><div class="mini">No standout angle</div></td><td><span class="badge badge-pace badge-unclear">Unclear</span></td><td>Neutral setup<div class="mini">Neutral</div></td><td><span class="badge badge-class badge-no-class-data">No class data</span><div class="mini">No recent class line</div></td><td><strong>Unrated</strong><div class="mini">Unrated</div></td><td>Unclear</td><td>Unknown</td><td><span class="badge badge-threat badge-low">Low</span></td><td><span class="badge badge-finish badge-weak-finisher">Weak finisher</span></td><td><span class="badge badge-heat badge-steady">Steady</span></td></tr><tr class="runner-row"><td><strong>Backstage Pass</strong><div class="mini">No standout angle</div></td><td><span class="badge badge-pace badge-unclear">Unclear</span></td><td>Neutral setup<div class="mini">Neutral</div></td><td><span class="badge badge-class badge-no-class-data">No class data</span><div class="mini">No recent class line</div></td><td><strong>Unrated</strong><div class="mini">Unrated</div></td><td>Unclear</td><td>Unknown</td><td><span class="badge badge-threat badge-low">Low</span></td><td><span class="badge badge-finish badge-neutral">Neutral</span></td><td><span class="badge badge-heat badge-steady">Steady</span></td></tr><tr class="runner-row"><td><strong>Desert Phantom</strong><div class="mini">No standout angle</div></td><td><span class="badge badge-pace badge-hold-up">Hold-up</span></td><td>May need help<div class="mini">Negative</div></td><td><span class="badge badge-class badge-same-grade">Same grade</span><div class="mini">L1 same class | L2 same class</div></td><td><strong>Unrated</strong><div class="mini">Unrated</div></td><td>Stable (+0)</td><td>Unknown</td><td><span class="badge badge-threat badge-low">Low</span></td><td><span class="badge badge-finish badge-weak-finisher">Weak finisher</span></td><td><span class="badge badge-heat badge-steady">Steady</span></td></tr><tr class="runner-row"><td><strong>Milkin It</strong><div class="mini">No standout angle</div></td><td><span class="badge badge-pace badge-unclear">Unclear</span></td><td>Neutral setup<div class="mini">Neutral</div></td><td><span class="badge badge-class badge-no-class-data">No class data</span><div class="mini">No recent class line</div></td><td><strong>Unrated</strong><div class="mini">Unrated</div></td><td>Unclear</td><td>Unknown</td><td><span class="badge badge-threat badge-low">Low</span></td><td><span class="badge badge-finish badge-weak-finisher">Weak finisher</span></td><td><span class="badge badge-heat badge-quiet">Quiet</span></td></tr><tr class="runner-row"><td><strong>Native Chief</strong><div class="mini">No standout angle</div></td><td><span class="badge badge-pace badge-prominent">Prominent</span></td><td>Tracking steady pace<div class="mini">Neutral</div></td><td><span class="badge badge-class badge-class-dropper">Class dropper</span><div class="mini">L1 same class | L2 drop 1 | L3 drop 1</div></td><td><strong>Unrated</strong><div class="mini">Unrated</div></td><td>Stable (+2)</td><td>Unknown</td><td><span class="badge badge-threat badge-fair">Fair</span></td><td><span class="badge badge-finish badge-weak-finisher">Weak finisher</span></td><td><span class="badge badge-heat badge-steady">Steady</span></td></tr><tr class="runner-row"><td><strong>Monee Talks</strong><div class="mini">No standout angle</div></td><td><span class="badge badge-pace badge-unclear">Unclear</span></td><td>Neutral setup<div class="mini">Neutral</div></td><td><span class="badge badge-class badge-no-class-data">No class data</span><div class="mini">No recent class line</div></td><td><strong>Unrated</strong><div class="mini">Unrated</div></td><td>Unclear</td><td>Unknown</td><td><span class="badge badge-threat badge-low">Low</span></td><td><span class="badge badge-finish badge-neutral">Neutral</span></td><td><span class="badge badge-heat badge-steady">Steady</span></td></tr><tr class="runner-row"><td><strong>Babybojangles</strong><div class="mini">No standout angle</div></td><td><span class="badge badge-pace badge-unclear">Unclear</span></td><td>Neutral setup<div class="mini">Neutral</div></td><td><span class="badge badge-class badge-same-grade">Same grade</span><div class="mini">L1 same class</div></td><td><strong>Unrated</strong><div class="mini">Unrated</div></td><td>Unclear</td><td>Unknown</td><td><span class="badge badge-threat badge-low">Low</span></td><td><span class="badge badge-finish badge-weak-finisher">Weak finisher</span></td><td><span class="badge badge-heat badge-steady">Steady</span></td></tr><tr class="runner-row"><td><strong>Dont Tempt Harry</strong><div class="mini">No standout angle</div></td><td><span class="badge badge-pace badge-unclear">Unclear</span></td><td>Neutral setup<div class="mini">Neutral</div></td><td><span class="badge badge-class badge-no-class-data">No class data</span><div class="mini">No recent class line</div></td><td><strong>Unrated</strong><div class="mini">Unrated</div></td><td>Unclear</td><td>Unknown</td><td><span class="badge badge-threat badge-low">Low</span></td><td><span class="badge badge-finish badge-neutral">Neutral</span></td><td><span class="badge badge-heat badge-quiet">Quiet</span></td></tr>
+</tbody>
+</table>
+</div>
+<div class="race-links"><a href="2026-12-21_scored_picks_share_safe.html#2026-12-21-wolverhampton-aw-6-30-awc-finals-day-newcastle-26th-march-maiden-stakes-gbb-race">View Hoofs report</a></div></section>
+<section class="race-card race" data-course="Wolverhampton (AW)" data-off="7:00" data-race-name="Make The Move To Midnite Handicap" id="2026-12-21-wolverhampton-aw-7-00-make-the-move-to-midnite-handicap">
+<div class="race-head">
+<div>
+<div class="kicker">Wolverhampton (AW) · 7:00</div>
+<h2>Make The Move To Midnite Handicap</h2>
+</div>
+<div class="race-summary-grid">
+<div class="summary-chip"><span class="label">Likely leader</span><strong>Kento</strong><span class="note">Weak</span></div>
+<div class="summary-chip"><span class="label">Pace pressure</span><strong>Strong</strong><span class="note">Front end contested</span></div>
+<div class="summary-chip"><span class="label">Lone speed</span><strong>Low</strong></div>
+<div class="summary-chip"><span class="label">Collapse risk</span><strong>High</strong></div>
+<div class="summary-chip"><span class="label">Chaos score</span><strong>Chaotic</strong><span class="note">race predictability</span></div>
+<div class="summary-chip"><span class="label">Top threat</span><strong>Azure Zain</strong><span class="note">Live</span></div>
+<div class="summary-chip"><span class="label">Best closer</span><strong>No standout closer</strong><span class="note">late pace angle</span></div>
+</div>
+</div>
+<div class="summary-strip"><strong>Race context:</strong> Field strength Weak (65) | Competitiveness Low (OR spread 17) | Pace entropy High</div>
+<div class="pace-map-block">
+<div class="pace-map-title">Pace map</div>
+<div class="pace-map"><div class="pace-lane"><div class="pace-lane-label">Lead</div><div class="pace-lane-runners"><span class="pace-chip">Kento</span></div></div><div class="pace-lane"><div class="pace-lane-label">Pressure</div><div class="pace-lane-runners"><span class="pace-chip">King Of War</span><span class="pace-chip">Our Planet</span><span class="pace-chip">Iconic Times</span></div></div><div class="pace-lane"><div class="pace-lane-label">Tracking</div><div class="pace-lane-runners"><span class="pace-chip">Freddies Star</span></div></div><div class="pace-lane"><div class="pace-lane-label">Midfield</div><div class="pace-lane-runners"><span class="pace-chip">Azure Zain</span><span class="pace-chip">Magna</span><span class="pace-chip">Jenever</span><span class="pace-chip">Invincible Speed</span></div></div><div class="pace-lane"><div class="pace-lane-label">Closers</div><div class="pace-lane-runners"><span class="pace-chip pace-chip-empty">—</span></div></div></div>
+</div>
+<div class="summary-strip"><strong>Class droppers:</strong> Azure Zain, King Of War</div>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Runner</th>
+<th>Pace</th>
+<th>Setup</th>
+<th>Class</th>
+<th>Ability</th>
+<th>Form</th>
+<th>Last Race</th>
+<th>Threat</th>
+<th>Finish</th>
+<th>Yard</th>
+</tr>
+</thead>
+<tbody>
+<tr class="runner-row"><td><strong>Freddies Star</strong><div class="mini">Ability 7</div></td><td><span class="badge badge-pace badge-unclear">Unclear</span></td><td>Neutral setup<div class="mini">Neutral</div></td><td><span class="badge badge-class badge-same-grade">Same grade</span><div class="mini">L1 same class | L2 same class | L3 same class</div></td><td><strong>+7</strong><div class="mini">Dominant</div></td><td>Stable (+2)</td><td>Similar (66)</td><td><span class="badge badge-threat badge-fair">Fair</span></td><td><span class="badge badge-finish badge-neutral">Neutral</span></td><td><span class="badge badge-heat badge-steady">Steady</span></td></tr><tr class="runner-row"><td><strong>Azure Zain</strong><div class="mini">Ability 3 | Improving</div></td><td><span class="badge badge-pace badge-unclear">Unclear</span></td><td>Neutral setup<div class="mini">Neutral</div></td><td><span class="badge badge-class badge-class-dropper">Class dropper</span><div class="mini">L1 same class | L2 same class | L3 drop 1</div></td><td><strong>+3</strong><div class="mini">Strong</div></td><td>Improving (+5)</td><td>Similar (68)</td><td><span class="badge badge-threat badge-live">Live</span></td><td><span class="badge badge-finish badge-neutral">Neutral</span></td><td><span class="badge badge-heat badge-steady">Steady</span></td></tr><tr class="runner-row"><td><strong>Invincible Speed</strong><div class="mini">No standout angle</div></td><td><span class="badge badge-pace badge-unclear">Unclear</span></td><td>Neutral setup<div class="mini">Neutral</div></td><td><span class="badge badge-class badge-same-grade">Same grade</span><div class="mini">L1 same class | L2 same class | L3 same class</div></td><td><strong>+0</strong><div class="mini">Competitive</div></td><td>Declining (-11)</td><td>Similar (67)</td><td><span class="badge badge-threat badge-fair">Fair</span></td><td><span class="badge badge-finish badge-neutral">Neutral</span></td><td><span class="badge badge-heat badge-steady">Steady</span></td></tr><tr class="runner-row"><td><strong>Our Planet</strong><div class="mini">Improving</div></td><td><span class="badge badge-pace badge-possible-leader">Possible leader</span></td><td>Faces pace burn<div class="mini">Negative</div></td><td><span class="badge badge-class badge-up-in-grade">Up in grade</span><div class="mini">L1 rise 1 | L2 same class | L3 rise 1</div></td><td><strong>+2</strong><div class="mini">Competitive</div></td><td>Improving (+21)</td><td>Similar (63)</td><td><span class="badge badge-threat badge-fair">Fair</span></td><td><span class="badge badge-finish badge-weak-finisher">Weak finisher</span></td><td><span class="badge badge-heat badge-steady">Steady</span></td></tr><tr class="runner-row"><td><strong>Iconic Times</strong><div class="mini">Improving</div></td><td><span class="badge badge-pace badge-possible-leader">Possible leader</span></td><td>Faces pace burn<div class="mini">Negative</div></td><td><span class="badge badge-class badge-up-in-grade">Up in grade</span><div class="mini">L1 rise 1 | L2 rise 1 | L3 rise 1</div></td><td><strong>-2</strong><div class="mini">Below field</div></td><td>Improving (+12)</td><td>Weaker (50)</td><td><span class="badge badge-threat badge-fair">Fair</span></td><td><span class="badge badge-finish badge-weak-finisher">Weak finisher</span></td><td><span class="badge badge-heat badge-steady">Steady</span></td></tr><tr class="runner-row"><td><strong>Jenever</strong><div class="mini">Last race stronger</div></td><td><span class="badge badge-pace badge-unclear">Unclear</span></td><td>Neutral setup<div class="mini">Neutral</div></td><td><span class="badge badge-class badge-same-grade">Same grade</span><div class="mini">L1 same class | L2 same class | L3 same class</div></td><td><strong>+2</strong><div class="mini">Competitive</div></td><td>Declining (-10)</td><td>Stronger (73)</td><td><span class="badge badge-threat badge-fair">Fair</span></td><td><span class="badge badge-finish badge-neutral">Neutral</span></td><td><span class="badge badge-heat badge-steady">Steady</span></td></tr><tr class="runner-row"><td><strong>Magna</strong><div class="mini">Improving</div></td><td><span class="badge badge-pace badge-unclear">Unclear</span></td><td>Neutral setup<div class="mini">Neutral</div></td><td><span class="badge badge-class badge-same-grade">Same grade</span><div class="mini">L1 same class | L2 same class | L3 same class</div></td><td><strong>+1</strong><div class="mini">Competitive</div></td><td>Improving (+9)</td><td>Similar (68)</td><td><span class="badge badge-threat badge-fair">Fair</span></td><td><span class="badge badge-finish badge-neutral">Neutral</span></td><td><span class="badge badge-heat badge-steady">Steady</span></td></tr><tr class="runner-row runner-leader"><td><strong>Kento</strong><div class="mini">Improving</div></td><td><span class="badge badge-pace badge-possible-leader">Possible leader</span></td><td>Faces pace burn<div class="mini">Negative</div></td><td><span class="badge badge-class badge-up-in-grade">Up in grade</span><div class="mini">L1 rise 1 | L2 rise 1 | L3 rise 1</div></td><td><strong>-7</strong><div class="mini">Below field</div></td><td>Improving (+9)</td><td>Weaker (59)</td><td><span class="badge badge-threat badge-fair">Fair</span></td><td><span class="badge badge-finish badge-neutral">Neutral</span></td><td><span class="badge badge-heat badge-steady">Steady</span></td></tr><tr class="runner-row"><td><strong>King Of War</strong><div class="mini">No standout angle</div></td><td><span class="badge badge-pace badge-possible-leader">Possible leader</span></td><td>Faces pace burn<div class="mini">Negative</div></td><td><span class="badge badge-class badge-class-dropper">Class dropper</span><div class="mini">L1 same class | L2 same class | L3 drop 1</div></td><td><strong>-10</strong><div class="mini">Below field</div></td><td>Declining (-12)</td><td>Similar (66)</td><td><span class="badge badge-threat badge-fair">Fair</span></td><td><span class="badge badge-finish badge-weak-finisher">Weak finisher</span></td><td><span class="badge badge-heat badge-steady">Steady</span></td></tr>
+</tbody>
+</table>
+</div>
+<div class="race-links"><a href="2026-12-21_scored_picks_share_safe.html#2026-12-21-wolverhampton-aw-7-00-make-the-move-to-midnite-handicap">View Hoofs report</a></div></section>
+<section class="race-card race" data-course="Wolverhampton (AW)" data-off="7:30" data-race-name="AWC Season 14 Fillies' Handicap" id="2026-12-21-wolverhampton-aw-7-30-awc-season-14-fillies-handicap">
+<div class="race-head">
+<div>
+<div class="kicker">Wolverhampton (AW) · 7:30</div>
+<h2>AWC Season 14 Fillies' Handicap</h2>
+</div>
+<div class="race-summary-grid">
+<div class="summary-chip"><span class="label">Likely leader</span><strong>Al Ghariya</strong><span class="note">Weak</span></div>
+<div class="summary-chip"><span class="label">Pace pressure</span><strong>Light</strong><span class="note">No clear leader</span></div>
+<div class="summary-chip"><span class="label">Lone speed</span><strong>Low</strong></div>
+<div class="summary-chip"><span class="label">Collapse risk</span><strong>Low</strong></div>
+<div class="summary-chip"><span class="label">Chaos score</span><strong>Competitive</strong><span class="note">race predictability</span></div>
+<div class="summary-chip"><span class="label">Top threat</span><strong>Hasita</strong><span class="note">Live</span></div>
+<div class="summary-chip"><span class="label">Best closer</span><strong>Hasita</strong><span class="note">late pace angle</span></div>
+</div>
+</div>
+<div class="summary-strip"><strong>Race context:</strong> Field strength Average (69) | Competitiveness High (OR spread 5) | Pace entropy High</div>
+<div class="pace-map-block">
+<div class="pace-map-title">Pace map</div>
+<div class="pace-map"><div class="pace-lane"><div class="pace-lane-label">Lead</div><div class="pace-lane-runners"><span class="pace-chip">Al Ghariya</span></div></div><div class="pace-lane"><div class="pace-lane-label">Pressure</div><div class="pace-lane-runners"><span class="pace-chip pace-chip-empty">—</span></div></div><div class="pace-lane"><div class="pace-lane-label">Tracking</div><div class="pace-lane-runners"><span class="pace-chip pace-chip-empty">—</span></div></div><div class="pace-lane"><div class="pace-lane-label">Midfield</div><div class="pace-lane-runners"><span class="pace-chip">Hasita</span><span class="pace-chip">Madame De Sevigne</span></div></div><div class="pace-lane"><div class="pace-lane-label">Closers</div><div class="pace-lane-runners"><span class="pace-chip">Vishaka</span><span class="pace-chip">Educating Sheila</span><span class="pace-chip">Enola Grey</span></div></div></div>
+</div>
+<div class="summary-strip"><strong>Class droppers:</strong> Hasita, Enola Grey</div>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Runner</th>
+<th>Pace</th>
+<th>Setup</th>
+<th>Class</th>
+<th>Ability</th>
+<th>Form</th>
+<th>Last Race</th>
+<th>Threat</th>
+<th>Finish</th>
+<th>Yard</th>
+</tr>
+</thead>
+<tbody>
+<tr class="runner-row"><td><strong>Hasita</strong><div class="mini">Improving | Finishes well</div></td><td><span class="badge badge-pace badge-unclear">Unclear</span></td><td>Neutral setup<div class="mini">Neutral</div></td><td><span class="badge badge-class badge-class-dropper">Class dropper</span><div class="mini">L1 drop 1</div></td><td><strong>+1</strong><div class="mini">Competitive</div></td><td>Improving (+24)</td><td>Similar (72)</td><td><span class="badge badge-threat badge-live">Live</span></td><td><span class="badge badge-finish badge-finishes-well">Finishes well</span></td><td><span class="badge badge-heat badge-hot">Hot</span></td></tr><tr class="runner-row"><td><strong>Enola Grey</strong><div class="mini">No standout angle</div></td><td><span class="badge badge-pace badge-hold-up">Hold-up</span></td><td>Waiting ride<div class="mini">Neutral</div></td><td><span class="badge badge-class badge-class-dropper">Class dropper</span><div class="mini">L1 same class | L2 same class | L3 drop 1</div></td><td><strong>+2</strong><div class="mini">Competitive</div></td><td>Declining (-14)</td><td>Similar (66)</td><td><span class="badge badge-threat badge-fair">Fair</span></td><td><span class="badge badge-finish badge-neutral">Neutral</span></td><td><span class="badge badge-heat badge-steady">Steady</span></td></tr><tr class="runner-row"><td><strong>Educating Sheila</strong><div class="mini">Improving</div></td><td><span class="badge badge-pace badge-unclear">Unclear</span></td><td>Neutral setup<div class="mini">Neutral</div></td><td><span class="badge badge-class badge-same-grade">Same grade</span><div class="mini">L1 same class | L2 same class</div></td><td><strong>-2</strong><div class="mini">Below field</div></td><td>Improving (+50)</td><td>Unknown</td><td><span class="badge badge-threat badge-fair">Fair</span></td><td><span class="badge badge-finish badge-neutral">Neutral</span></td><td><span class="badge badge-heat badge-steady">Steady</span></td></tr><tr class="runner-row"><td><strong>Vishaka</strong><div class="mini">No standout angle</div></td><td><span class="badge badge-pace badge-unclear">Unclear</span></td><td>Neutral setup<div class="mini">Neutral</div></td><td><span class="badge badge-class badge-same-grade">Same grade</span><div class="mini">L1 same class | L2 same class | L3 same class</div></td><td><strong>-3</strong><div class="mini">Below field</div></td><td>Declining (-8)</td><td>Similar (67)</td><td><span class="badge badge-threat badge-low">Low</span></td><td><span class="badge badge-finish badge-neutral">Neutral</span></td><td><span class="badge badge-heat badge-steady">Steady</span></td></tr><tr class="runner-row"><td><strong>Madame De Sevigne</strong><div class="mini">No standout angle</div></td><td><span class="badge badge-pace badge-unclear">Unclear</span></td><td>Neutral setup<div class="mini">Neutral</div></td><td><span class="badge badge-class badge-same-grade">Same grade</span><div class="mini">L1 same class | L2 same class | L3 same class</div></td><td><strong>+1</strong><div class="mini">Competitive</div></td><td>Stable (-1)</td><td>Similar (70)</td><td><span class="badge badge-threat badge-fair">Fair</span></td><td><span class="badge badge-finish badge-late-positive">Late positive</span></td><td><span class="badge badge-heat badge-steady">Steady</span></td></tr><tr class="runner-row runner-leader"><td><strong>Al Ghariya</strong><div class="mini">No standout angle</div></td><td><span class="badge badge-pace badge-unclear">Unclear</span></td><td>Neutral setup<div class="mini">Neutral</div></td><td><span class="badge badge-class badge-same-grade">Same grade</span><div class="mini">L1 same class</div></td><td><strong>-1</strong><div class="mini">Below field</div></td><td>Unclear</td><td>Similar (69)</td><td><span class="badge badge-threat badge-low">Low</span></td><td><span class="badge badge-finish badge-neutral">Neutral</span></td><td><span class="badge badge-heat badge-steady">Steady</span></td></tr>
+</tbody>
+</table>
+</div>
+<div class="race-links"><a href="2026-12-21_scored_picks_share_safe.html#2026-12-21-wolverhampton-aw-7-30-awc-season-14-fillies-handicap">View Hoofs report</a></div></section>
+<section class="race-card race" data-course="Wolverhampton (AW)" data-off="8:00" data-race-name="ARC £1M Bonus Handicap (Div I)" id="2026-12-21-wolverhampton-aw-8-00-arc-1m-bonus-handicap-div-i">
+<div class="race-head">
+<div>
+<div class="kicker">Wolverhampton (AW) · 8:00</div>
+<h2>ARC £1M Bonus Handicap (Div I)</h2>
+</div>
+<div class="race-summary-grid">
+<div class="summary-chip"><span class="label">Likely leader</span><strong>Sueshine</strong><span class="note">Plausible</span></div>
+<div class="summary-chip"><span class="label">Pace pressure</span><strong>Light</strong><span class="note">Solo lead chance</span></div>
+<div class="summary-chip"><span class="label">Lone speed</span><strong>Medium</strong></div>
+<div class="summary-chip"><span class="label">Collapse risk</span><strong>Low</strong></div>
+<div class="summary-chip"><span class="label">Chaos score</span><strong>Competitive</strong><span class="note">race predictability</span></div>
+<div class="summary-chip"><span class="label">Top threat</span><strong>Book Of Life</strong><span class="note">Live</span></div>
+<div class="summary-chip"><span class="label">Best closer</span><strong>No standout closer</strong><span class="note">late pace angle</span></div>
+</div>
+</div>
+<div class="summary-strip"><strong>Race context:</strong> Field strength Very Weak (48) | Competitiveness High (OR spread 6) | Pace entropy High</div>
+<div class="pace-map-block">
+<div class="pace-map-title">Pace map</div>
+<div class="pace-map"><div class="pace-lane"><div class="pace-lane-label">Lead</div><div class="pace-lane-runners"><span class="pace-chip">Sueshine</span></div></div><div class="pace-lane"><div class="pace-lane-label">Pressure</div><div class="pace-lane-runners"><span class="pace-chip pace-chip-empty">—</span></div></div><div class="pace-lane"><div class="pace-lane-label">Tracking</div><div class="pace-lane-runners"><span class="pace-chip">Private Officer</span></div></div><div class="pace-lane"><div class="pace-lane-label">Midfield</div><div class="pace-lane-runners"><span class="pace-chip">Celebrating Ethel</span><span class="pace-chip">Dora Vita</span><span class="pace-chip">Anorah Unleashed</span></div></div><div class="pace-lane"><div class="pace-lane-label">Closers</div><div class="pace-lane-runners"><span class="pace-chip">Book Of Life</span><span class="pace-chip">Beaming Light</span><span class="pace-chip">King Of Speed</span><span class="pace-chip">Red Melody</span></div></div></div>
+</div>
+<div class="summary-strip"><strong>Class droppers:</strong> Sueshine</div>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Runner</th>
+<th>Pace</th>
+<th>Setup</th>
+<th>Class</th>
+<th>Ability</th>
+<th>Form</th>
+<th>Last Race</th>
+<th>Threat</th>
+<th>Finish</th>
+<th>Yard</th>
+</tr>
+</thead>
+<tbody>
+<tr class="runner-row"><td><strong>King Of Speed</strong><div class="mini">No standout angle</div></td><td><span class="badge badge-pace badge-hold-up">Hold-up</span></td><td>Waiting ride<div class="mini">Neutral</div></td><td><span class="badge badge-class badge-same-grade">Same grade</span><div class="mini">L1 same class | L2 same class | L3 same class</div></td><td><strong>+2</strong><div class="mini">Competitive</div></td><td>Declining (-21)</td><td>Similar (50)</td><td><span class="badge badge-threat badge-fair">Fair</span></td><td><span class="badge badge-finish badge-late-positive">Late positive</span></td><td><span class="badge badge-heat badge-steady">Steady</span></td></tr><tr class="runner-row"><td><strong>Beaming Light</strong><div class="mini">Last race stronger</div></td><td><span class="badge badge-pace badge-unclear">Unclear</span></td><td>Neutral setup<div class="mini">Neutral</div></td><td><span class="badge badge-class badge-same-grade">Same grade</span><div class="mini">L1 same class | L2 same class | L3 same class</div></td><td><strong>+2</strong><div class="mini">Competitive</div></td><td>Stable (-3)</td><td>Stronger (56)</td><td><span class="badge badge-threat badge-fair">Fair</span></td><td><span class="badge badge-finish badge-neutral">Neutral</span></td><td><span class="badge badge-heat badge-steady">Steady</span></td></tr><tr class="runner-row"><td><strong>Book Of Life</strong><div class="mini">Ability 3 | Improving | Last race stronger</div></td><td><span class="badge badge-pace badge-unclear">Unclear</span></td><td>Neutral setup<div class="mini">Neutral</div></td><td><span class="badge badge-class badge-same-grade">Same grade</span><div class="mini">L1 same class | L2 same class | L3 same class</div></td><td><strong>+3</strong><div class="mini">Strong</div></td><td>Improving (+6)</td><td>Stronger (55)</td><td><span class="badge badge-threat badge-live">Live</span></td><td><span class="badge badge-finish badge-neutral">Neutral</span></td><td><span class="badge badge-heat badge-steady">Steady</span></td></tr><tr class="runner-row"><td><strong>Private Officer</strong><div class="mini">Good stalking run</div></td><td><span class="badge badge-pace badge-prominent">Prominent</span></td><td>Good stalking run<div class="mini">Positive</div></td><td><span class="badge badge-class badge-same-grade">Same grade</span><div class="mini">L1 same class | L2 same class | L3 same class</div></td><td><strong>-1</strong><div class="mini">Below field</div></td><td>Declining (-14)</td><td>Similar (50)</td><td><span class="badge badge-threat badge-fair">Fair</span></td><td><span class="badge badge-finish badge-late-positive">Late positive</span></td><td><span class="badge badge-heat badge-quiet">Quiet</span></td></tr><tr class="runner-row"><td><strong>Dora Vita</strong><div class="mini">Improving</div></td><td><span class="badge badge-pace badge-unclear">Unclear</span></td><td>Neutral setup<div class="mini">Neutral</div></td><td><span class="badge badge-class badge-same-grade">Same grade</span><div class="mini">L1 same class | L2 same class | L3 same class</div></td><td><strong>-3</strong><div class="mini">Below field</div></td><td>Improving (+24)</td><td>Similar (45)</td><td><span class="badge badge-threat badge-fair">Fair</span></td><td><span class="badge badge-finish badge-weak-finisher">Weak finisher</span></td><td><span class="badge badge-heat badge-quiet">Quiet</span></td></tr><tr class="runner-row"><td><strong>Celebrating Ethel</strong><div class="mini">No standout angle</div></td><td><span class="badge badge-pace badge-unclear">Unclear</span></td><td>Neutral setup<div class="mini">Neutral</div></td><td><span class="badge badge-class badge-same-grade">Same grade</span><div class="mini">L1 same class | L2 same class | L3 same class</div></td><td><strong>+1</strong><div class="mini">Competitive</div></td><td>Stable (+2)</td><td>Similar (50)</td><td><span class="badge badge-threat badge-fair">Fair</span></td><td><span class="badge badge-finish badge-neutral">Neutral</span></td><td><span class="badge badge-heat badge-steady">Steady</span></td></tr><tr class="runner-row runner-leader"><td><strong>Sueshine</strong><div class="mini">No standout angle</div></td><td><span class="badge badge-pace badge-likely-leader">Likely leader</span></td><td>Lead with pressure<div class="mini">Neutral</div></td><td><span class="badge badge-class badge-major-dropper">Major dropper</span><div class="mini">L1 drop 2 | L2 drop 2 | L3 drop 1</div></td><td><strong>-3</strong><div class="mini">Below field</div></td><td>Stable (+1)</td><td>Unknown</td><td><span class="badge badge-threat badge-fair">Fair</span></td><td><span class="badge badge-finish badge-weak-finisher">Weak finisher</span></td><td><span class="badge badge-heat badge-steady">Steady</span></td></tr><tr class="runner-row"><td><strong>Anorah Unleashed</strong><div class="mini">No standout angle</div></td><td><span class="badge badge-pace badge-unclear">Unclear</span></td><td>Neutral setup<div class="mini">Neutral</div></td><td><span class="badge badge-class badge-same-grade">Same grade</span><div class="mini">L1 same class | L2 same class | L3 same class</div></td><td><strong>+0</strong><div class="mini">Competitive</div></td><td>Declining (-18)</td><td>Similar (50)</td><td><span class="badge badge-threat badge-fair">Fair</span></td><td><span class="badge badge-finish badge-late-positive">Late positive</span></td><td><span class="badge badge-heat badge-steady">Steady</span></td></tr><tr class="runner-row"><td><strong>Red Melody</strong><div class="mini">No standout angle</div></td><td><span class="badge badge-pace badge-unclear">Unclear</span></td><td>Neutral setup<div class="mini">Neutral</div></td><td><span class="badge badge-class badge-no-class-data">No class data</span><div class="mini">No recent class line</div></td><td><strong>-3</strong><div class="mini">Below field</div></td><td>Unclear</td><td>Unknown</td><td><span class="badge badge-threat badge-low">Low</span></td><td><span class="badge badge-finish badge-weak-finisher">Weak finisher</span></td><td><span class="badge badge-heat badge-steady">Steady</span></td></tr>
+</tbody>
+</table>
+</div>
+<div class="race-links"><a href="2026-12-21_scored_picks_share_safe.html#2026-12-21-wolverhampton-aw-8-00-arc-1m-bonus-handicap-div-i">View Hoofs report</a></div></section>
+<section class="race-card race" data-course="Wolverhampton (AW)" data-off="8:30" data-race-name="ARC £1M Bonus Handicap (Div II)" id="2026-12-21-wolverhampton-aw-8-30-arc-1m-bonus-handicap-div-ii">
+<div class="race-head">
+<div>
+<div class="kicker">Wolverhampton (AW) · 8:30</div>
+<h2>ARC £1M Bonus Handicap (Div II)</h2>
+</div>
+<div class="race-summary-grid">
+<div class="summary-chip"><span class="label">Likely leader</span><strong>Age Of Time</strong><span class="note">Plausible</span></div>
+<div class="summary-chip"><span class="label">Pace pressure</span><strong>Moderate</strong><span class="note">Leader under pressure</span></div>
+<div class="summary-chip"><span class="label">Lone speed</span><strong>Low</strong></div>
+<div class="summary-chip"><span class="label">Collapse risk</span><strong>Low</strong></div>
+<div class="summary-chip"><span class="label">Chaos score</span><strong>Normal</strong><span class="note">race predictability</span></div>
+<div class="summary-chip"><span class="label">Top threat</span><strong>Blue Samuna</strong><span class="note">Live</span></div>
+<div class="summary-chip"><span class="label">Best closer</span><strong>Mooretown Lad</strong><span class="note">late pace angle</span></div>
+</div>
+</div>
+<div class="summary-strip"><strong>Race context:</strong> Field strength Very Weak (48) | Competitiveness Medium (OR spread 7) | Pace entropy Medium</div>
+<div class="pace-map-block">
+<div class="pace-map-title">Pace map</div>
+<div class="pace-map"><div class="pace-lane"><div class="pace-lane-label">Lead</div><div class="pace-lane-runners"><span class="pace-chip">Age Of Time</span></div></div><div class="pace-lane"><div class="pace-lane-label">Pressure</div><div class="pace-lane-runners"><span class="pace-chip">Ten Sixty Six</span></div></div><div class="pace-lane"><div class="pace-lane-label">Tracking</div><div class="pace-lane-runners"><span class="pace-chip pace-chip-empty">—</span></div></div><div class="pace-lane"><div class="pace-lane-label">Midfield</div><div class="pace-lane-runners"><span class="pace-chip">Blue Samuna</span><span class="pace-chip">Cy Twombly</span><span class="pace-chip">Miss Gold</span></div></div><div class="pace-lane"><div class="pace-lane-label">Closers</div><div class="pace-lane-runners"><span class="pace-chip">Sorted</span><span class="pace-chip">Mooretown Lad</span><span class="pace-chip">Montpellier Green</span></div></div></div>
+</div>
+<div class="summary-strip"><strong>Class droppers:</strong> Blue Samuna</div>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Runner</th>
+<th>Pace</th>
+<th>Setup</th>
+<th>Class</th>
+<th>Ability</th>
+<th>Form</th>
+<th>Last Race</th>
+<th>Threat</th>
+<th>Finish</th>
+<th>Yard</th>
+</tr>
+</thead>
+<tbody>
+<tr class="runner-row"><td><strong>Blue Samuna</strong><div class="mini">Ability 4</div></td><td><span class="badge badge-pace badge-unclear">Unclear</span></td><td>Neutral setup<div class="mini">Neutral</div></td><td><span class="badge badge-class badge-class-dropper">Class dropper</span><div class="mini">L1 drop 1 | L2 same class | L3 same class</div></td><td><strong>+4</strong><div class="mini">Strong</div></td><td>Declining (-20)</td><td>Similar (50)</td><td><span class="badge badge-threat badge-live">Live</span></td><td><span class="badge badge-finish badge-weak-finisher">Weak finisher</span></td><td><span class="badge badge-heat badge-steady">Steady</span></td></tr><tr class="runner-row"><td><strong>Cy Twombly</strong><div class="mini">No standout angle</div></td><td><span class="badge badge-pace badge-unclear">Unclear</span></td><td>Neutral setup<div class="mini">Neutral</div></td><td><span class="badge badge-class badge-same-grade">Same grade</span><div class="mini">L1 same class | L2 same class | L3 same class</div></td><td><strong>+2</strong><div class="mini">Competitive</div></td><td>Declining (-12)</td><td>Similar (50)</td><td><span class="badge badge-threat badge-fair">Fair</span></td><td><span class="badge badge-finish badge-weak-finisher">Weak finisher</span></td><td><span class="badge badge-heat badge-quiet">Quiet</span></td></tr><tr class="runner-row"><td><strong>Sorted</strong><div class="mini">Improving</div></td><td><span class="badge badge-pace badge-unclear">Unclear</span></td><td>Neutral setup<div class="mini">Neutral</div></td><td><span class="badge badge-class badge-same-grade">Same grade</span><div class="mini">L1 same class | L2 same class | L3 same class</div></td><td><strong>-1</strong><div class="mini">Below field</div></td><td>Improving (+5)</td><td>Similar (48)</td><td><span class="badge badge-threat badge-fair">Fair</span></td><td><span class="badge badge-finish badge-neutral">Neutral</span></td><td><span class="badge badge-heat badge-steady">Steady</span></td></tr><tr class="runner-row runner-leader"><td><strong>Age Of Time</strong><div class="mini">Improving</div></td><td><span class="badge badge-pace badge-likely-leader">Likely leader</span></td><td>Lead with pressure<div class="mini">Neutral</div></td><td><span class="badge badge-class badge-same-grade">Same grade</span><div class="mini">L1 same class | L2 same class | L3 same class</div></td><td><strong>+1</strong><div class="mini">Competitive</div></td><td>Improving (+5)</td><td>Similar (49)</td><td><span class="badge badge-threat badge-fair">Fair</span></td><td><span class="badge badge-finish badge-weak-finisher">Weak finisher</span></td><td><span class="badge badge-heat badge-steady">Steady</span></td></tr><tr class="runner-row"><td><strong>Mooretown Lad</strong><div class="mini">Finishes well</div></td><td><span class="badge badge-pace badge-hold-up">Hold-up</span></td><td>Waiting ride<div class="mini">Neutral</div></td><td><span class="badge badge-class badge-same-grade">Same grade</span><div class="mini">L1 same class | L2 same class | L3 same class</div></td><td><strong>+1</strong><div class="mini">Competitive</div></td><td>Declining (-28)</td><td>Similar (50)</td><td><span class="badge badge-threat badge-fair">Fair</span></td><td><span class="badge badge-finish badge-finishes-well">Finishes well</span></td><td><span class="badge badge-heat badge-quiet">Quiet</span></td></tr><tr class="runner-row"><td><strong>Montpellier Green</strong><div class="mini">Improving</div></td><td><span class="badge badge-pace badge-unclear">Unclear</span></td><td>Neutral setup<div class="mini">Neutral</div></td><td><span class="badge badge-class badge-same-grade">Same grade</span><div class="mini">L1 same class | L2 same class | L3 same class</div></td><td><strong>-2</strong><div class="mini">Below field</div></td><td>Improving (+7)</td><td>Similar (48)</td><td><span class="badge badge-threat badge-fair">Fair</span></td><td><span class="badge badge-finish badge-late-positive">Late positive</span></td><td><span class="badge badge-heat badge-steady">Steady</span></td></tr><tr class="runner-row"><td><strong>Ten Sixty Six</strong><div class="mini">Improving</div></td><td><span class="badge badge-pace badge-possible-leader">Possible leader</span></td><td>Lead with pressure<div class="mini">Neutral</div></td><td><span class="badge badge-class badge-same-grade">Same grade</span><div class="mini">L1 same class | L2 same class | L3 same class</div></td><td><strong>-1</strong><div class="mini">Below field</div></td><td>Improving (+14)</td><td>Similar (48)</td><td><span class="badge badge-threat badge-fair">Fair</span></td><td><span class="badge badge-finish badge-weak-finisher">Weak finisher</span></td><td><span class="badge badge-heat badge-steady">Steady</span></td></tr><tr class="runner-row"><td><strong>Miss Gold</strong><div class="mini">No standout angle</div></td><td><span class="badge badge-pace badge-unclear">Unclear</span></td><td>Neutral setup<div class="mini">Neutral</div></td><td><span class="badge badge-class badge-same-grade">Same grade</span><div class="mini">L1 same class | L2 same class | L3 same class</div></td><td><strong>-3</strong><div class="mini">Below field</div></td><td>Stable (+0)</td><td>Similar (45)</td><td><span class="badge badge-threat badge-low">Low</span></td><td><span class="badge badge-finish badge-weak-finisher">Weak finisher</span></td><td><span class="badge badge-heat badge-steady">Steady</span></td></tr>
+</tbody>
+</table>
+</div>
+<div class="race-links"><a href="2026-12-21_scored_picks_share_safe.html#2026-12-21-wolverhampton-aw-8-30-arc-1m-bonus-handicap-div-ii">View Hoofs report</a></div></section>
+</main>
+<script>
+    (function () {
+      var raceIndex = [{"course": "Wolverhampton (AW)", "off": "6:30", "race_name": "AWC Finals Day - Newcastle 26th March Maiden Stakes (GBB Race)", "anchor": "2026-12-21-wolverhampton-aw-6-30-awc-finals-day-newcastle-26th-march-maiden-stakes-gbb-race"}, {"course": "Wolverhampton (AW)", "off": "7:00", "race_name": "Make The Move To Midnite Handicap", "anchor": "2026-12-21-wolverhampton-aw-7-00-make-the-move-to-midnite-handicap"}, {"course": "Wolverhampton (AW)", "off": "7:30", "race_name": "AWC Season 14 Fillies' Handicap", "anchor": "2026-12-21-wolverhampton-aw-7-30-awc-season-14-fillies-handicap"}, {"course": "Wolverhampton (AW)", "off": "8:00", "race_name": "ARC \u00a31M Bonus Handicap (Div I)", "anchor": "2026-12-21-wolverhampton-aw-8-00-arc-1m-bonus-handicap-div-i"}, {"course": "Wolverhampton (AW)", "off": "8:30", "race_name": "ARC \u00a31M Bonus Handicap (Div II)", "anchor": "2026-12-21-wolverhampton-aw-8-30-arc-1m-bonus-handicap-div-ii"}];
+      var meetingOrder = ["Wolverhampton (AW)"];
+      var meetingEl = document.getElementById('meeting-jump');
+      var raceEl = document.getElementById('race-jump');
+      if (!meetingEl || !raceEl || !raceIndex.length) return;
+
+      function jumpTo(anchor) {
+        if (!anchor) return;
+        var node = document.getElementById(anchor);
+        if (!node) return;
+        try { node.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+        catch (e) { node.scrollIntoView(true); }
+        if (window.history && window.history.replaceState) {
+          try { window.history.replaceState(null, '', '#' + anchor); } catch (e2) {}
+        }
+      }
+
+      function rowsForMeeting(meeting) {
+        if (!meeting || meeting === 'all') return raceIndex.slice();
+        return raceIndex.filter(function (row) { return row.course === meeting; });
+      }
+
+      function populateMeetings(selectedMeeting) {
+        meetingEl.innerHTML = '';
+        var allOpt = document.createElement('option');
+        allOpt.value = 'all';
+        allOpt.textContent = 'All meetings';
+        meetingEl.appendChild(allOpt);
+        for (var i = 0; i < meetingOrder.length; i++) {
+          var opt = document.createElement('option');
+          opt.value = meetingOrder[i];
+          opt.textContent = meetingOrder[i];
+          meetingEl.appendChild(opt);
+        }
+        meetingEl.value = selectedMeeting || 'all';
+      }
+
+      function populateRaces(selectedMeeting, selectedAnchor) {
+        var rows = rowsForMeeting(selectedMeeting);
+        raceEl.innerHTML = '';
+        var prompt = document.createElement('option');
+        prompt.value = '';
+        prompt.textContent = 'Select race';
+        raceEl.appendChild(prompt);
+        for (var i = 0; i < rows.length; i++) {
+          var row = rows[i];
+          var opt = document.createElement('option');
+          opt.value = row.anchor;
+          var prefix = selectedMeeting === 'all' ? (row.course + ' · ') : '';
+          opt.textContent = prefix + row.off + ' ' + row.race_name;
+          raceEl.appendChild(opt);
+        }
+        if (selectedAnchor) {
+          raceEl.value = selectedAnchor;
+        } else {
+          raceEl.value = '';
+        }
+        return rows.length ? rows[0].anchor : '';
+      }
+
+      function syncFromAnchor(anchor) {
+        if (!anchor) {
+          populateMeetings('all');
+          populateRaces('all', '');
+          return;
+        }
+        var row = raceIndex.find(function (item) { return item.anchor === anchor; });
+        if (!row) {
+          populateMeetings('all');
+          populateRaces('all', '');
+          return;
+        }
+        populateMeetings(row.course);
+        populateRaces(row.course, anchor);
+      }
+
+      meetingEl.addEventListener('change', function () {
+        var firstAnchor = populateRaces(meetingEl.value, '');
+        if (firstAnchor) {
+          raceEl.value = firstAnchor;
+          jumpTo(firstAnchor);
+        }
+      });
+
+      raceEl.addEventListener('change', function () {
+        jumpTo(raceEl.value);
+      });
+
+      var initialAnchor = window.location.hash ? window.location.hash.replace(/^#/, '') : '';
+      syncFromAnchor(initialAnchor);
+      window.addEventListener('hashchange', function () {
+        syncFromAnchor(window.location.hash.replace(/^#/, ''));
+      });
+    })();
+  </script>
+</body>
+</html>
