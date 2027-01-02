@@ -115,19 +115,20 @@
     });
   }
 
-  function showRunnerNote(anchor, move) {
-    const note = document.getElementById(anchor);
-    if (!note?.matches(".runner-note, .race-context")) return;
-    if (note.matches(".runner-note")) note.closest(".race-context").open = true;
-    note.open = true;
-    if (move) note.scrollIntoView({ block: "start" });
+  function showRaceContext(anchor, move) {
+    const target = document.getElementById(anchor);
+    if (!target?.matches(".companion-table tr, .race-context")) return;
+    target.closest(".race-context").open = true;
+    const table = target.closest(".companion-table-wrap");
+    if (table) table.scrollLeft = 0;
+    if (move) target.scrollIntoView({ block: "start", inline: "nearest" });
   }
   document.addEventListener("click", (event) => {
     const link = event.target.closest(".runner-link, .race-context-link");
-    if (link) showRunnerNote(link.hash.slice(1), false);
+    if (link) showRaceContext(link.hash.slice(1), false);
   });
-  window.addEventListener("hashchange", () => showRunnerNote(window.location.hash.slice(1), false));
-  if (window.location.hash) showRunnerNote(window.location.hash.slice(1), true);
+  window.addEventListener("hashchange", () => showRaceContext(window.location.hash.slice(1), false));
+  if (window.location.hash) showRaceContext(window.location.hash.slice(1), true);
 
   for (const button of document.querySelectorAll(".field-columns")) {
     const table = document.getElementById(button.getAttribute("aria-controls"));
@@ -136,7 +137,7 @@
     button.addEventListener("click", () => {
       const compact = table.classList.toggle("is-compact");
       button.setAttribute("aria-expanded", String(!compact));
-      button.textContent = compact ? "All columns" : "Fewer columns";
+      button.textContent = compact ? "More columns" : "Fewer columns";
       if (compact) table.scrollLeft = 0;
     });
   }

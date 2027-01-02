@@ -64,6 +64,11 @@
   };
   const open = () => {
     if (document.visibilityState !== "visible" || !root.hidden) return;
+    const activeDialog = document.querySelector("dialog[open]");
+    if (activeDialog) {
+      activeDialog.addEventListener("close", open, { once: true });
+      return;
+    }
     previousFocus = document.activeElement;
     rememberToday();
     root.hidden = false;
