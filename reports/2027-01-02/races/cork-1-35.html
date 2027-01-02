@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><script async="" src="https://www.googletagmanager.com/gtag/js?id=G-W7KLXLD8N8"></script><script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W7KLXLD8N8');
+  </script><meta content="no-cache, no-store, must-revalidate" http-equiv="Cache-Control"/><meta content="no-cache" http-equiv="Pragma"/><meta content="0" http-equiv="Expires"/><style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Serif:wght@500;700&display=swap');
+:root {
+  --bg: #fbf7f1;
+  --ink: #1d1b18;
+  --muted: #5b544a;
+  --accent: #0a7f87;
+  --line: #e4ded5;
+  --panel: #ffffff;
+  --gold: #d4af37;
+  --silver: #a8adb4;
+  --bronze: #b87333;
+  --fourth: #5b8def;
+  --fifth: #7a8a99;
+  --legacy-bg: #e9f4de;
+  --legacy-ink: #31572c;
+  --top-pick-bg: #f9e7dc;
+  --top-pick-ink: #8c4f24;
+  --top3-bg: #def1f7;
+  --top3-ink: #005f73;
+  --warning-bg: #fff0df;
+  --warning-ink: #8b3a16;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: 'IBM Plex Sans', sans-serif;
+  color: var(--ink);
+  background: linear-gradient(180deg, var(--bg) 0%, #ffffff 38%);
+}
+h1, h2, h3, h4 { font-family: 'IBM Plex Serif', serif; margin: 0 0 0.35rem 0; }
+main { padding: 18px 20px 28px; max-width: 1200px; margin: 0 auto; }
+.report-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 14px 20px;
+  border-bottom: 2px solid var(--line);
+  background: var(--panel);
+}
+.brand-block { display: flex; align-items: center; gap: 12px; }
+.brand-name { font-family: 'IBM Plex Serif', serif; font-size: 1.15rem; }
+.brand-tag { color: var(--muted); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.14em; }
+.report-meta { flex: 1; }
+.report-title { font-size: 1.5rem; font-weight: 700; }
+.report-sub { color: var(--muted); font-size: 0.85rem; }
+.report-intro { margin-top: 6px; font-size: 0.82rem; color: var(--muted); line-height: 1.4; max-width: 820px; }
+.course-title { margin: 18px 0 6px; font-size: 1.1rem; color: var(--accent); }
+.sticky-nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  backdrop-filter: blur(6px);
+  background: rgba(251, 247, 241, 0.94);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 10px;
+  margin: 10px 0 14px;
+}
+.sticky-nav-inner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.sticky-nav label {
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+.sticky-nav select {
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 5px 8px;
+  font-size: 0.8rem;
+  min-width: 180px;
+}
+.sticky-nav .race-jump { min-width: 260px; }
+.sticky-nav .consensus-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  padding: 4px 8px;
+}
+.sticky-nav .consensus-title {
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+.sticky-nav .consensus-controls label {
+  font-size: 0.78rem;
+  color: var(--ink);
+  font-weight: 600;
+}
+.sticky-nav input[type="checkbox"] { margin-right: 4px; vertical-align: middle; }
+.sticky-nav .consensus-controls select { min-width: 90px; }
+.filter-note { margin-top: 6px; font-size: 0.78rem; color: var(--muted); }
+.community-invite { margin-top: 8px; font-size: 0.84rem; color: var(--muted); }
+.community-invite a { color: var(--accent); font-weight: 700; text-decoration: none; }
+.community-invite a:hover { text-decoration: underline; }
+.sticky-nav .top-link {
+  margin-left: 0;
+  font-size: 0.8rem;
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+.sticky-nav .race-jump + .top-link { margin-left: auto; }
+.sticky-nav .top-link:hover { text-decoration: underline; }
+.race-page { padding: 10px 0 14px; border-bottom: 1px solid var(--line); }
+.race { scroll-margin-top: 86px; }
+.race-title { font-size: 1rem; font-weight: 700; }
+.meta-line { font-size: 0.8rem; color: var(--muted); margin-top: 4px; line-height: 1.3; }
+.race-links { margin-top: 6px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.race-link-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #f9f6f0;
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.race-link-chip:hover { text-decoration: underline; }
+.race-pill-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+.race-pill-chip.legacy { background: var(--legacy-bg); color: var(--legacy-ink); }
+.race-pill-chip.top-pick { background: var(--top-pick-bg); color: var(--top-pick-ink); }
+.race-pill-chip.top3 { background: var(--top3-bg); color: var(--top3-ink); }
+.overall-confidence-panel {
+  margin-top: 10px;
+  padding: 10px 14px;
+  border: 2px solid var(--accent);
+  border-radius: 10px;
+  background: #eaf7f6;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.overall-confidence-panel .confidence-title { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
+.overall-confidence-panel .confidence-rating { font-family: 'IBM Plex Serif', serif; font-size: 1.35rem; font-weight: 700; }
+.overall-confidence-panel .confidence-score { font-size: 0.82rem; color: var(--muted); }
+.overall-confidence-panel.unavailable { border-color: #c65d2e; background: var(--warning-bg); color: var(--warning-ink); }
+.confidence-warning-detail { width: 100%; font-size: 0.78rem; font-weight: 600; }
+.runner-confidence { display: inline-flex; width: fit-content; padding: 2px 6px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; white-space: nowrap; }
+.runner-confidence.top1 { background: var(--top-pick-bg); color: var(--top-pick-ink); }
+.runner-confidence.top3 { background: var(--top3-bg); color: var(--top3-ink); }
+.summary-line { margin-top: 8px; color: var(--muted); font-size: 0.8rem; }
+.section-title {
+  margin-top: 8px;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+}
+.table-wrap { margin-top: 8px; overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+th, td { border-bottom: 1px solid var(--line); padding: 4px 6px; text-align: left; vertical-align: top; }
+th { font-weight: 600; color: #514b42; background: #f3efe8; }
+tbody tr:nth-child(odd) { background: #fbfaf7; }
+.field-table td { white-space: nowrap; }
+.field-table td.col-horse, .field-table td.col-conn { white-space: normal; }
+.field-table .rank-top { background: #e8f3f2; font-weight: 600; }
+.highlight-key { margin: 8px 0 12px; font-size: 0.78rem; color: var(--muted); }
+.runner-flag { display: inline-block; margin-inline-start: 7px; padding: 2px 6px;
+  border: 1px solid #dac38a; border-radius: 5px; background: #fff8e8;
+  color: #72511f; font-family: 'IBM Plex Sans', sans-serif; font-size: 0.64rem;
+  line-height: 1.35; font-weight: 600; white-space: nowrap; vertical-align: middle; }
+.runner-name { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.runner-name .runner-flag { margin-inline-start: 0; }
+.factor-compare { margin: 12px 0 14px; border: 1px solid #b8d9d6; border-radius: 9px; background: #fbfefd; }
+.factor-compare > summary { display:flex; flex-wrap:wrap; gap:5px 15px; align-items:baseline; cursor:pointer; padding:11px 14px; color:#086f77; font-size:.86rem; font-weight:700; list-style:none; }
+.factor-compare > summary::-webkit-details-marker { display:none; }.factor-compare > summary::before{content:'▸';margin-right:-7px}.factor-compare[open]>summary::before{content:'▾'}
+.compare-sub,.compare-note { color:var(--muted); font-size:.75rem; font-weight:400; }.compare-inner{padding:0 12px 12px}.compare-control{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding-bottom:9px;font-size:.76rem;color:var(--muted)}
+.compare-control label{font-weight:700;color:var(--ink)}.compare-control select{margin-left:6px;padding:6px 8px;border:1px solid #a9d0ce;border-radius:6px;background:#fff;font:inherit}.factor-matrix-scroll{overflow:auto;max-height:min(64vh,620px);border:1px solid #d2e3e1;border-radius:7px;background:#fff}
+.factor-matrix{width:max-content;min-width:100%;border-collapse:separate;border-spacing:0;font-size:.76rem;font-variant-numeric:tabular-nums}.factor-matrix th,.factor-matrix td{border-right:1px solid #e5eeed;border-bottom:1px solid #e5eeed;padding:7px 9px;white-space:nowrap}.factor-matrix thead th{position:sticky;top:0;z-index:3;background:#eff7f6}.factor-matrix .matrix-rank{position:sticky;left:0;z-index:2;min-width:54px;background:#fbfaf7;text-align:center}.factor-matrix .matrix-horse{position:sticky;left:54px;z-index:2;min-width:160px;background:#fbfaf7;font-weight:700}.factor-matrix thead .matrix-rank,.factor-matrix thead .matrix-horse{z-index:5;background:#eff7f6}.factor-matrix td.metric-col{min-width:115px;text-align:center;color:#17575c;background:linear-gradient(90deg,#d8f0ed var(--level,0%),#fff var(--level,0%))}.factor-matrix th.metric-col{text-align:center}.factor-matrix th.factor-total-col,.factor-matrix td.factor-total-col{min-width:105px;text-align:center;border-right:2px solid #c8d8d5}.factor-matrix td.factor-total-col{color:#694c08;background:linear-gradient(90deg,#f5e5ae var(--level,0%),#fff var(--level,0%));font-weight:700}.field-factor-score{font-weight:700;color:#694c08;text-align:center;background:#fff8df}.field-factor-sort{border:0;padding:0;background:none;color:#514b42;cursor:pointer;font:600 .78rem 'IBM Plex Sans',sans-serif}.field-factor-sort::after{content:' ↕'}.field-factor-sort:hover{color:#087b83;text-decoration:underline}.metric-hidden{display:none}.matrix-value{font-weight:700}.matrix-sort{border:0;padding:0;background:none;color:#344946;cursor:pointer;font:700 .74rem 'IBM Plex Sans',sans-serif}.matrix-sort:hover{color:#087b83;text-decoration:underline}.compare-note{padding:8px 2px 0}
+
+
+.dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 1px solid rgba(0,0,0,0.3);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.55);
+  vertical-align: middle;
+  font-size: 9px;
+  line-height: 1;
+  font-weight: 700;
+  color: #1d1b18;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.55);
+}
+.gold {
+  background: radial-gradient(circle at 32% 30%, #fff7cc 0 20%, var(--gold) 62%);
+  box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.30), 0 1px 4px rgba(0, 0, 0, 0.22);
+}
+.silver {
+  background: radial-gradient(circle at 32% 30%, #f6f8fb 0 20%, var(--silver) 62%);
+  box-shadow: 0 0 0 2px rgba(168, 173, 180, 0.28), 0 1px 4px rgba(0, 0, 0, 0.20);
+}
+.bronze {
+  background: radial-gradient(circle at 32% 30%, #ffe2cc 0 20%, var(--bronze) 62%);
+  box-shadow: 0 0 0 2px rgba(184, 115, 51, 0.28), 0 1px 4px rgba(0, 0, 0, 0.20);
+}
+.fourth {
+  background: radial-gradient(circle at 32% 30%, #eef4ff 0 20%, var(--fourth) 62%);
+  box-shadow: 0 0 0 2px rgba(91, 141, 239, 0.24), 0 1px 4px rgba(0, 0, 0, 0.18);
+}
+.fifth {
+  background: radial-gradient(circle at 32% 30%, #f3f6f8 0 20%, var(--fifth) 62%);
+  box-shadow: 0 0 0 2px rgba(122, 138, 153, 0.22), 0 1px 4px rgba(0, 0, 0, 0.16);
+}
+.field-table td.dot-cell { text-align: center; min-width: 28px; }
+.meta-line a, .back-link { color: var(--accent); text-decoration: none; }
+.meta-line a:hover, .back-link:hover { text-decoration: underline; }
+@media screen and (max-width: 980px) {
+  .report-header { flex-direction: column; align-items: flex-start; }
+  .report-meta { width: 100%; }
+  .sticky-nav .top-link { margin-left: 0; }
+}
+@media screen and (max-width: 620px) {
+  body { overflow-x: hidden; }
+  main { padding: 12px; }
+  .report-header { padding: 12px; }
+  .report-meta, .sticky-nav, .sticky-nav-inner { min-width: 0; max-width: 100%; }
+  .report-title, .race-title, .course-title, .meta-line, .community-invite { overflow-wrap: anywhere; }
+  .sticky-nav-inner { display: grid; grid-template-columns: minmax(0, 1fr); align-items: stretch; }
+  .sticky-nav-inner > * { min-width: 0; max-width: 100%; }
+  .sticky-nav select, .sticky-nav .race-jump { width: 100%; min-width: 0; }
+  .sticky-nav .consensus-controls { display: flex; width: 100%; flex-wrap: wrap; }
+  .table-wrap, .factor-matrix-scroll { max-width: 100%; }
+}
+</style><meta content="share-safe" name="hoofs-report-visibility"/><title>Cork 1:35 | Hoofs</title><link href="../../../assets/css/combined-report.css?v=3fa3dc79340c" rel="stylesheet"/></head><body class="combined-report individual-race"><div id="top"></div><header class="combined-masthead">
+<div class="masthead-inner">
+<a class="masthead-brand" href="../../../assets/../index.html">
+<img alt="" height="32" src="../../../assets/images/hoofs-logo-gold.png" width="32"/>Hoofs
+            </a>
+<time class="edition-date" datetime="2027-01-02">Saturday 2 January 2027</time>
+<a class="masthead-telegram" href="https://t.me/+rxJAIJZUfFE2YjU0" rel="noopener noreferrer" target="_blank">
+              Telegram <span aria-hidden="true">↗</span>
+</a>
+<h1>Cork</h1>
+</div>
+</header><main><nav aria-label="Race navigation" class="race-navigation">
+<a class="report-meetings" href="../index.html#meeting-cork">← Meetings</a>
+<select aria-label="Jump to race" disabled="" id="race-jump">
+<option value="">Jump to race</option>
+<optgroup label="Ayr"><option value="ayr-12-20.html">12:20 · Golf Inn Prestwick Luxury Accommodation Maiden Hurdle (Go North Night Nurse Hurdle Qualifier) (GBB)</option><option value="ayr-12-55.html">12:55 · Matchbook 'Racing100' Novices' Limited Handicap Chase (GBB Race)</option><option value="ayr-1-28.html">1:28 · Matchbook Exchange For The Ayr Stayers Trophy Handicap Hurdle (Challenger Stayers Hurdle Qualifier)</option><option value="ayr-2-00.html">2:00 · Quiz Night At Golf Inn Prestwick Novices' Hurdle (GBB Race)</option><option value="ayr-2-33.html">2:33 · Karaoke At The Golf Inn Prestwick Novices' Handicap Chase (Go North Forgive 'N Forget Qualifier)</option><option value="ayr-3-10.html">3:10 · Matchbook Exchange Handicap Chase (Go North Red Rum Series Qualifier)</option><option value="ayr-3-40.html">3:40 · Easybet Racing Predictions Handicap Hurdle (Go North Cab On Target Series Qualifier)</option></optgroup><optgroup label="Cork"><option value="cork-12-00.html">12:00 · William Hill Challenge Series Maiden Hurdle</option><option value="cork-12-30.html">12:30 · Goldcrop Rated Novice Hurdle</option><option value="cork-1-00.html">1:00 · ITM Irish Stallion Trail 15th - 16th January Maiden Hurdle</option><option value="cork-1-35.html">1:35 · Irish Stallion Farms EBF Mares Handicap Hurdle</option><option value="cork-2-10.html">2:10 · Mallow Beginners Chase</option><option value="cork-2-40.html">2:40 · Finbarr Quaid Electrical Handicap Chase</option><option value="cork-3-17.html">3:17 · William Hill Challenge Series Beginners Chase</option><option value="cork-3-54.html">3:54 · Irish Stallion Farms EBF Mares (Pro/Am) INH Flat Race</option></optgroup><optgroup label="Lingfield (AW)"><option value="lingfield-aw-11-35.html">11:35 · All-Weather Championships Season XIV Apprentice Handicap (Div I)</option><option value="lingfield-aw-12-05.html">12:05 · All-Weather Championships Season XIV Apprentice Handicap (Div II)</option><option value="lingfield-aw-12-35.html">12:35 · Midnite AWC Marathon Trial Handicap (GBBPlus Race)</option><option value="lingfield-aw-1-05.html">1:05 · All-Weather Championships Season XIV 3 Year Old Trial Handicap</option><option value="lingfield-aw-1-40.html">1:40 · Midnite AWC Sprint Trial Handicap</option><option value="lingfield-aw-2-15.html">2:15 · All-Weather Championships Season XIV Mile Trial Handicap</option><option value="lingfield-aw-2-45.html">2:45 · All-Weather Championships Season XIV Fillies And Mares Trial Handicap</option><option value="lingfield-aw-3-22.html">3:22 · Midnite AWC Middle Distance Trial Handicap (GBBPlus Race)</option></optgroup><optgroup label="Southwell (AW)"><option value="southwell-aw-5-00.html">5:00 · All-Weather Championships Fillies' Handicap</option><option value="southwell-aw-5-30.html">5:30 · Chelmsford Now Included In ARC £1M Bonus Handicap</option><option value="southwell-aw-6-00.html">6:00 · ARC AW Horse Of The Month Bonus Maiden Stakes (GBB Race)</option><option value="southwell-aw-6-30.html">6:30 · ARC £1M Bonus Handicap (Div I)</option><option value="southwell-aw-7-00.html">7:00 · ARC £1M Bonus Handicap (Div II)</option><option value="southwell-aw-7-30.html">7:30 · AWC Finals Day At Newcastle 26th March Handicap</option><option value="southwell-aw-8-00.html">8:00 · Midnite A Next Generation Betting App Handicap</option><option value="southwell-aw-8-30.html">8:30 · Midnite: Built For 2027 Not 2007 Handicap</option></optgroup><optgroup label="Wolverhampton (AW)"><option value="wolverhampton-aw-1-55.html">1:55 · Make The Move To Midnite Handicap</option><option value="wolverhampton-aw-2-27.html">2:27 · All Weather Championships Handicap</option><option value="wolverhampton-aw-3-05.html">3:05 · AWC Season 14 Fillies' Novice Stakes (GBB Race)</option><option value="wolverhampton-aw-3-35.html">3:35 · AWC Finals Day - Newcastle 26th March Handicap</option><option value="wolverhampton-aw-4-10.html">4:10 · Midnite It's Actually Pretty Good Classified Stakes</option><option value="wolverhampton-aw-4-45.html">4:45 · Midnite A Next Generation Betting App Handicap</option><option value="wolverhampton-aw-5-15.html">5:15 · Midnite Ain't Your Grandad's Bookie Handicap</option></optgroup></select>
+<a aria-label="Back to top" class="report-top" href="#top" title="Back to top">↑</a>
+</nav><section aria-labelledby="2027-01-02-cork-1-35-irish-stallion-farms-ebf-mares-handicap-hurdle-heading" class="race" data-confidence="2" data-cons-v11="1" data-cons-v12="1" data-cons-v17="0" data-cons-v25="1" data-course="Cork" data-off="1:35" data-race-name="Irish Stallion Farms EBF Mares Handicap Hurdle" data-top1-confidence="3" data-top3-confidence="2" id="2027-01-02-cork-1-35-irish-stallion-farms-ebf-mares-handicap-hurdle">
+<div class="race-page">
+<div class="combined-race-head">
+<time class="race-off">1:35</time>
+<div class="combined-race-title">
+<h2 id="2027-01-02-cork-1-35-irish-stallion-farms-ebf-mares-handicap-hurdle-heading">Irish Stallion Farms EBF Mares Handicap Hurdle</h2>
+<div class="race-conditions">2m3f160y · Hurdle · Class — · 4yo+ · Turf · Yielding To Soft · Field 9</div>
+</div>
+</div>
+
+<div class="race-top-actions"><div class="overall-confidence-panel"><span class="confidence-title">Overall Race Confidence</span><span class="confidence-rating">2/10</span></div><a class="race-context-link" href="#2027-01-02-cork-1-35-irish-stallion-farms-ebf-mares-handicap-hurdle-context">Pace &amp; notes ↓</a></div>
+
+<div class="summary-line">Top 3 set: Alliteration · Kelya · Mystical Goddess</div>
+<div class="summary-line">Opposition context: <strong>Moderate</strong></div>
+
+<div class="field-heading">
+<h3 id="2027-01-02-cork-1-35-irish-stallion-farms-ebf-mares-handicap-hurdle-field-title">Field rankings</h3>
+<button aria-controls="2027-01-02-cork-1-35-irish-stallion-farms-ebf-mares-handicap-hurdle-field" aria-expanded="false" class="field-columns" hidden="" type="button">More columns</button>
+</div>
+<div aria-labelledby="2027-01-02-cork-1-35-irish-stallion-farms-ebf-mares-handicap-hurdle-field-title" class="table-wrap" id="2027-01-02-cork-1-35-irish-stallion-farms-ebf-mares-handicap-hurdle-field" role="region" tabindex="0"><table class="field-table"><thead><tr>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<th scope="col">Rank</th><th scope="col">Horse</th><th class="model-column" scope="col">V11</th><th class="model-column" scope="col">V12</th><th class="model-column" scope="col">V17</th><th class="model-column" scope="col">V25</th><th class="full-column" scope="col">Age/Sex</th><th class="full-column" scope="col">OR</th><th class="full-column" scope="col">Wt(lbs)</th><th class="full-column" scope="col"><button class="field-factor-sort" type="button">Factor Score</button></th><th class="full-column" scope="col">Historical W/P<br/><small>context-adjusted</small></th><th class="full-column" scope="col">Top 1 Confidence</th><th class="full-column" scope="col">Top 1–3 Confidence</th><th class="full-column" scope="col">Min Back WIN (5%)</th><th class="full-column" scope="col">Min Back PLC (5%)</th><th class="full-column" scope="col">DSR</th><th class="full-column" scope="col">Fitness</th><th class="full-column" scope="col">Connections (T/J)</th><th class="full-column" scope="col">Track Affinity (T/J)</th></tr></thead><tbody>
+<tr class="rank-top" data-factor-score="71" data-rank="1">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<td>1</td><td class="horse-col col-horse"><a class="runner-link" href="#2027-01-02-cork-1-35-irish-stallion-farms-ebf-mares-handicap-hurdle-runner-1">Alliteration</a></td><td class="dot-cell model-column"><span aria-label="Top 1" class="dot gold" title="Top 1">1</span></td><td class="dot-cell model-column"><span aria-label="Top 1" class="dot gold" title="Top 1">1</span></td><td class="dot-cell model-column">—</td><td class="dot-cell model-column"><span aria-label="Top 1" class="dot gold" title="Top 1">1</span></td><td class="full-column">6 M</td><td class="full-column">117</td><td class="full-column">163</td><td class="field-factor-score full-column">71</td><td class="historical-rate full-column"><span class="historical-profile">23.0% W · 50.1% P<br/><small>nW 521 · nP 305</small></span></td><td class="full-column"><span class="runner-confidence top1">3/10</span></td><td class="full-column"><span class="runner-confidence top3">2/10</span></td><td class="full-column">6.03</td><td class="full-column">2.34</td><td class="full-column">41</td><td class="full-column">Recent</td><td class="conn-col col-conn full-column">J P Dempsey · Keith Donoghue</td><td class="full-column">T@C -1.1% · J@C -0.9%</td></tr>
+<tr class="rank-top" data-factor-score="55" data-rank="2">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<td>2</td><td class="horse-col col-horse"><a class="runner-link" href="#2027-01-02-cork-1-35-irish-stallion-farms-ebf-mares-handicap-hurdle-runner-2">Kelya</a></td><td class="dot-cell model-column">—</td><td class="dot-cell model-column"><span aria-label="Top 4" class="dot fourth" title="Top 4">4</span></td><td class="dot-cell model-column">—</td><td class="dot-cell model-column"><span aria-label="Top 2" class="dot silver" title="Top 2">2</span></td><td class="full-column">7 M</td><td class="full-column">114</td><td class="full-column">160</td><td class="field-factor-score full-column">55</td><td class="historical-rate full-column"><span class="historical-profile">12.7% W · 39.4% P<br/><small>nW 270 · nP 1322</small></span></td><td class="full-column">—</td><td class="full-column"><span class="runner-confidence top3">2/10</span></td><td class="full-column">7.86</td><td class="full-column">2.66</td><td class="full-column">20</td><td class="full-column">Fresh</td><td class="conn-col col-conn full-column">Emmet Mullins · Donagh Meyler</td><td class="full-column">T@C +0.3% · J@C -3.9%</td></tr>
+<tr class="rank-top" data-factor-score="53" data-rank="3">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<td>3</td><td class="horse-col col-horse"><a class="runner-link" href="#2027-01-02-cork-1-35-irish-stallion-farms-ebf-mares-handicap-hurdle-runner-3">Mystical Goddess</a></td><td class="dot-cell model-column"><span aria-label="Top 2" class="dot silver" title="Top 2">2</span></td><td class="dot-cell model-column"><span aria-label="Top 3" class="dot bronze" title="Top 3">3</span></td><td class="dot-cell model-column">—</td><td class="dot-cell model-column"><span aria-label="Top 5" class="dot fifth" title="Top 5">5</span></td><td class="full-column">8 M</td><td class="full-column">120</td><td class="full-column">166</td><td class="field-factor-score full-column">53</td><td class="historical-rate full-column"><span class="historical-profile">10.1% W · 34.3% P<br/><small>nW 324 · nP 192</small></span></td><td class="full-column">—</td><td class="full-column"><span class="runner-confidence top3">2/10</span></td><td class="full-column">7.28</td><td class="full-column">2.72</td><td class="full-column">41</td><td class="full-column">Recent</td><td class="conn-col col-conn full-column">Henry De Bromhead · Darragh Okeeffe</td><td class="full-column">T@C -0.5% · J@C -3.4%</td></tr>
+<tr class="" data-factor-score="64" data-rank="4">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<td>4</td><td class="horse-col col-horse"><a class="runner-link" href="#2027-01-02-cork-1-35-irish-stallion-farms-ebf-mares-handicap-hurdle-runner-4">She Was The One</a></td><td class="dot-cell model-column"><span aria-label="Top 5" class="dot fifth" title="Top 5">5</span></td><td class="dot-cell model-column"><span aria-label="Top 2" class="dot silver" title="Top 2">2</span></td><td class="dot-cell model-column">—</td><td class="dot-cell model-column">—</td><td class="full-column">5 M</td><td class="full-column">117</td><td class="full-column">163</td><td class="field-factor-score full-column">64</td><td class="historical-rate full-column"><span class="historical-profile">14.9% W · 38.5% P<br/><small>nW 563 · nP 1239</small></span></td><td class="full-column">—</td><td class="full-column">—</td><td class="full-column">10.92</td><td class="full-column">2.87</td><td class="full-column">7</td><td class="full-column">Fresh</td><td class="conn-col col-conn full-column">Denis Gerard Hogan · Michael Kenneally(3)</td><td class="full-column">T@C +3.6% · J@C -2.5%</td></tr>
+<tr class="" data-factor-score="61" data-rank="5">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<td>5</td><td class="horse-col col-horse"><a class="runner-link" href="#2027-01-02-cork-1-35-irish-stallion-farms-ebf-mares-handicap-hurdle-runner-5">Mystic Malina</a></td><td class="dot-cell model-column"><span aria-label="Top 4" class="dot fourth" title="Top 4">4</span></td><td class="dot-cell model-column"><span aria-label="Top 5" class="dot fifth" title="Top 5">5</span></td><td class="dot-cell model-column">—</td><td class="dot-cell model-column">—</td><td class="full-column">8 M</td><td class="full-column">110</td><td class="full-column">156</td><td class="field-factor-score full-column">61</td><td class="historical-rate full-column"><span class="historical-profile">8.1% W · 32.4% P<br/><small>nW 190 · nP 178</small></span></td><td class="full-column">—</td><td class="full-column">—</td><td class="full-column">9.43</td><td class="full-column">3.01</td><td class="full-column">27</td><td class="full-column">Fresh</td><td class="conn-col col-conn full-column">Daniel G Murphy · Phillip Enright</td><td class="full-column">T@C +2.2% · J@C +1.7%</td></tr>
+<tr class="" data-factor-score="55" data-rank="6">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<td>6</td><td class="horse-col col-horse"><a class="runner-link" href="#2027-01-02-cork-1-35-irish-stallion-farms-ebf-mares-handicap-hurdle-runner-6">Crecora Hills</a></td><td class="dot-cell model-column"><span aria-label="Top 3" class="dot bronze" title="Top 3">3</span></td><td class="dot-cell model-column">—</td><td class="dot-cell model-column">—</td><td class="dot-cell model-column"><span aria-label="Top 3" class="dot bronze" title="Top 3">3</span></td><td class="full-column">8 M</td><td class="full-column">112</td><td class="full-column">158</td><td class="field-factor-score full-column">55</td><td class="historical-rate full-column"><span class="historical-profile">9.3% W · 32.6% P<br/><small>nW 1709 · nP 5746</small></span></td><td class="full-column">—</td><td class="full-column">—</td><td class="full-column">7.90</td><td class="full-column">3.10</td><td class="full-column">69</td><td class="full-column">Recent</td><td class="conn-col col-conn full-column">Robert Tyner · Mark Walsh</td><td class="full-column">T@C +2.1% · J@C +3.1%</td></tr>
+<tr class="" data-factor-score="55" data-rank="7">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<td>7</td><td class="horse-col col-horse"><a class="runner-link" href="#2027-01-02-cork-1-35-irish-stallion-farms-ebf-mares-handicap-hurdle-runner-7">Cathryns Ruby</a></td><td class="dot-cell model-column">—</td><td class="dot-cell model-column">—</td><td class="dot-cell model-column">—</td><td class="dot-cell model-column"><span aria-label="Top 4" class="dot fourth" title="Top 4">4</span></td><td class="full-column">10 M</td><td class="full-column">114</td><td class="full-column">160</td><td class="field-factor-score full-column">55</td><td class="historical-rate full-column"><span class="historical-profile">6.5% W · 28.9% P<br/><small>nW 456 · nP 2118</small></span></td><td class="full-column">—</td><td class="full-column">—</td><td class="full-column">11.09</td><td class="full-column">3.53</td><td class="full-column">2</td><td class="full-column">Fresh</td><td class="conn-col col-conn full-column">Patrick T Foley · Alan Osullivan(5)</td><td class="full-column">T@C +8.0% · J@C -0.2%</td></tr>
+<tr class="" data-factor-score="39" data-rank="8">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<td>8</td><td class="horse-col col-horse"><a class="runner-link" href="#2027-01-02-cork-1-35-irish-stallion-farms-ebf-mares-handicap-hurdle-runner-8">Louve Dirlande</a></td><td class="dot-cell model-column">—</td><td class="dot-cell model-column">—</td><td class="dot-cell model-column">—</td><td class="dot-cell model-column">—</td><td class="full-column">6 M</td><td class="full-column">110</td><td class="full-column">156</td><td class="field-factor-score full-column">39</td><td class="historical-rate full-column"><span class="historical-profile">4.9% W · 17.9% P<br/><small>nW 230 · nP 566</small></span></td><td class="full-column">—</td><td class="full-column">—</td><td class="full-column">18.91</td><td class="full-column">4.94</td><td class="full-column">16</td><td class="full-column">Fresh</td><td class="conn-col col-conn full-column">Paul Nolan · Sean Okeeffe</td><td class="full-column">T@C -1.0% · J@C -2.2%</td></tr>
+<tr class="" data-factor-score="47" data-rank="9">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<td>9</td><td class="horse-col col-horse"><a class="runner-link" href="#2027-01-02-cork-1-35-irish-stallion-farms-ebf-mares-handicap-hurdle-runner-9">Sopelana</a></td><td class="dot-cell model-column">—</td><td class="dot-cell model-column">—</td><td class="dot-cell model-column">—</td><td class="dot-cell model-column">—</td><td class="full-column">5 M</td><td class="full-column">115</td><td class="full-column">161</td><td class="field-factor-score full-column">47</td><td class="historical-rate full-column"><span class="historical-profile">6.1% W · 17.9% P<br/><small>nW 246 · nP 566</small></span></td><td class="full-column">—</td><td class="full-column">—</td><td class="full-column">18.24</td><td class="full-column">5.71</td><td class="full-column">20</td><td class="full-column">Fresh</td><td class="conn-col col-conn full-column">Patrick Magee · Daniel King</td><td class="full-column">T@C -1.9% · J@C +0.8%</td></tr>
+</tbody></table></div><details class="race-context" id="2027-01-02-cork-1-35-irish-stallion-farms-ebf-mares-handicap-hurdle-context">
+<summary><span>Pace map &amp; runner notes<small>Race shape, threats and the full runner breakdown</small></span></summary>
+<div class="race-context-body">
+<h3>Race shape</h3>
+<div class="companion-overview"><div class="race-summary-grid">
+<div class="summary-chip"><span class="label">Likely leader</span><strong>Kelya</strong><span class="note">Weak</span></div>
+<div class="summary-chip"><span class="label">Pace pressure</span><strong>Strong</strong><span class="note">Front end contested</span></div>
+<div class="summary-chip"><span class="label">Lone speed</span><strong>Low</strong></div>
+<div class="summary-chip"><span class="label">Collapse risk</span><strong>High</strong></div>
+<div class="summary-chip"><span class="label">Chaos score</span><strong>Chaotic</strong><span class="note">race predictability</span></div>
+<div class="summary-chip"><span class="label">Top threat</span><strong>Mystical Goddess</strong><span class="note">Strong</span></div>
+<div class="summary-chip"><span class="label">Best closer</span><strong>Mystic Malina</strong><span class="note">late pace angle</span></div>
+</div><div class="summary-strip"><strong>Race context:</strong> Field strength Strong (114) | Competitiveness Medium (OR spread 10) | Pace entropy High</div><div class="pace-map-block">
+<div class="pace-map-title">Pace map</div>
+<div class="pace-map"><div class="pace-lane"><div class="pace-lane-label">Lead</div><div class="pace-lane-runners"><span class="pace-chip">Kelya</span></div></div><div class="pace-lane"><div class="pace-lane-label">Pressure</div><div class="pace-lane-runners"><span class="pace-chip">Crecora Hills</span></div></div><div class="pace-lane"><div class="pace-lane-label">Tracking</div><div class="pace-lane-runners"><span class="pace-chip">She Was The One</span></div></div><div class="pace-lane"><div class="pace-lane-label">Midfield</div><div class="pace-lane-runners"><span class="pace-chip">Louve Dirlande</span></div></div><div class="pace-lane"><div class="pace-lane-label">Closers</div><div class="pace-lane-runners"><span class="pace-chip">Alliteration</span><span class="pace-chip">Cathryns Ruby</span><span class="pace-chip">Mystical Goddess</span><span class="pace-chip">Mystic Malina</span><span class="pace-chip">Sopelana</span></div></div></div>
+</div><div class="summary-strip"><strong>Class droppers:</strong> None flagged</div></div>
+<h3 id="2027-01-02-cork-1-35-irish-stallion-farms-ebf-mares-handicap-hurdle-runner-table-title">Runner breakdown</h3>
+<p class="table-scroll-hint">Swipe across for more runner metrics.</p>
+<div aria-labelledby="2027-01-02-cork-1-35-irish-stallion-farms-ebf-mares-handicap-hurdle-runner-table-title" class="table-wrap companion-table-wrap" role="region" tabindex="0"><table class="companion-table">
+<thead>
+<tr>
+
+
+
+
+
+
+
+
+
+
+<th scope="col">Runner</th><th class="companion-ability" scope="col">Ability</th><th scope="col">Pace</th><th scope="col">Setup</th><th scope="col">Class</th><th scope="col">Form</th><th scope="col">Last Race</th><th scope="col">Threat</th><th scope="col">Finish</th><th scope="col">Yard</th></tr>
+</thead>
+<tbody>
+<tr class="runner-row" id="2027-01-02-cork-1-35-irish-stallion-farms-ebf-mares-handicap-hurdle-runner-1"><th scope="row"><strong>Alliteration</strong><div class="mini">Improving | Last race stronger</div></th><td class="companion-ability"><strong>+3</strong><div class="mini">Competitive</div></td><td><span class="badge badge-pace badge-unclear">Unclear</span></td><td>Neutral setup<div class="mini">Neutral</div></td><td><span class="badge badge-class badge-no-class-data">No class data</span><div class="mini">No recent class line</div></td><td>Improving (+4)</td><td>Stronger (119)</td><td><span class="badge badge-threat badge-fair">Fair</span></td><td><span class="badge badge-finish badge-neutral">Neutral</span></td><td><span class="badge badge-heat badge-steady">Steady</span></td></tr><tr class="runner-row" id="2027-01-02-cork-1-35-irish-stallion-farms-ebf-mares-handicap-hurdle-runner-3"><th scope="row"><strong>Mystical Goddess</strong><div class="mini">Pace to aim at | Ability 6 | Improving | Last race stronger</div></th><td class="companion-ability"><strong>+6</strong><div class="mini">Strong</div></td><td><span class="badge badge-pace badge-hold-up">Hold-up</span></td><td>Pace to aim at<div class="mini">Positive</div></td><td><span class="badge badge-class badge-no-class-data">No class data</span><div class="mini">No recent class line</div></td><td>Improving (+6)</td><td>Stronger (120)</td><td><span class="badge badge-threat badge-strong">Strong</span></td><td><span class="badge badge-finish badge-weak-finisher">Weak finisher</span></td><td><span class="badge badge-heat badge-steady">Steady</span></td></tr><tr class="runner-row runner-leader" id="2027-01-02-cork-1-35-irish-stallion-farms-ebf-mares-handicap-hurdle-runner-2"><th scope="row"><strong>Kelya</strong><div class="mini">No standout angle</div></th><td class="companion-ability"><strong>-0</strong><div class="mini">Below field</div></td><td><span class="badge badge-pace badge-possible-leader">Possible leader</span></td><td>Faces pace burn<div class="mini">Negative</div></td><td><span class="badge badge-class badge-no-class-data">No class data</span><div class="mini">No recent class line</div></td><td>Stable (+2)</td><td>Weaker (107)</td><td><span class="badge badge-threat badge-low">Low</span></td><td><span class="badge badge-finish badge-weak-finisher">Weak finisher</span></td><td><span class="badge badge-heat badge-steady">Steady</span></td></tr><tr class="runner-row" id="2027-01-02-cork-1-35-irish-stallion-farms-ebf-mares-handicap-hurdle-runner-6"><th scope="row"><strong>Crecora Hills</strong><div class="mini">Improving | Last race stronger | Finishes well</div></th><td class="companion-ability"><strong>-2</strong><div class="mini">Below field</div></td><td><span class="badge badge-pace badge-possible-leader">Possible leader</span></td><td>Faces pace burn<div class="mini">Negative</div></td><td><span class="badge badge-class badge-no-class-data">No class data</span><div class="mini">No recent class line</div></td><td>Improving (+16)</td><td>Stronger (119)</td><td><span class="badge badge-threat badge-fair">Fair</span></td><td><span class="badge badge-finish badge-finishes-well">Finishes well</span></td><td><span class="badge badge-heat badge-steady">Steady</span></td></tr><tr class="runner-row" id="2027-01-02-cork-1-35-irish-stallion-farms-ebf-mares-handicap-hurdle-runner-5"><th scope="row"><strong>Mystic Malina</strong><div class="mini">Pace to aim at | Strong finisher</div></th><td class="companion-ability"><strong>-4</strong><div class="mini">Below field</div></td><td><span class="badge badge-pace badge-hold-up">Hold-up</span></td><td>Pace to aim at<div class="mini">Positive</div></td><td><span class="badge badge-class badge-no-class-data">No class data</span><div class="mini">No recent class line</div></td><td>Declining (-8)</td><td>Weaker (110)</td><td><span class="badge badge-threat badge-fair">Fair</span></td><td><span class="badge badge-finish badge-strong-finisher">Strong finisher</span></td><td><span class="badge badge-heat badge-steady">Steady</span></td></tr><tr class="runner-row" id="2027-01-02-cork-1-35-irish-stallion-farms-ebf-mares-handicap-hurdle-runner-4"><th scope="row"><strong>She Was The One</strong><div class="mini">Finishes well</div></th><td class="companion-ability"><strong>+3</strong><div class="mini">Competitive</div></td><td><span class="badge badge-pace badge-unclear">Unclear</span></td><td>Neutral setup<div class="mini">Neutral</div></td><td><span class="badge badge-class badge-no-class-data">No class data</span><div class="mini">No recent class line</div></td><td>Stable (+2)</td><td>Similar (117)</td><td><span class="badge badge-threat badge-fair">Fair</span></td><td><span class="badge badge-finish badge-finishes-well">Finishes well</span></td><td><span class="badge badge-heat badge-quiet">Quiet</span></td></tr><tr class="runner-row" id="2027-01-02-cork-1-35-irish-stallion-farms-ebf-mares-handicap-hurdle-runner-7"><th scope="row"><strong>Cathryns Ruby</strong><div class="mini">Pace to aim at</div></th><td class="companion-ability"><strong>-0</strong><div class="mini">Below field</div></td><td><span class="badge badge-pace badge-hold-up">Hold-up</span></td><td>Pace to aim at<div class="mini">Positive</div></td><td><span class="badge badge-class badge-no-class-data">No class data</span><div class="mini">No recent class line</div></td><td>Stable (-4)</td><td>Similar (114)</td><td><span class="badge badge-threat badge-fair">Fair</span></td><td><span class="badge badge-finish badge-weak-finisher">Weak finisher</span></td><td><span class="badge badge-heat badge-steady">Steady</span></td></tr><tr class="runner-row" id="2027-01-02-cork-1-35-irish-stallion-farms-ebf-mares-handicap-hurdle-runner-9"><th scope="row"><strong>Sopelana</strong><div class="mini">Pace to aim at | Improving</div></th><td class="companion-ability"><strong>+1</strong><div class="mini">Competitive</div></td><td><span class="badge badge-pace badge-hold-up">Hold-up</span></td><td>Pace to aim at<div class="mini">Positive</div></td><td><span class="badge badge-class badge-no-class-data">No class data</span><div class="mini">No recent class line</div></td><td>Improving (+10)</td><td>Similar (117)</td><td><span class="badge badge-threat badge-live">Live</span></td><td><span class="badge badge-finish badge-neutral">Neutral</span></td><td><span class="badge badge-heat badge-steady">Steady</span></td></tr><tr class="runner-row" id="2027-01-02-cork-1-35-irish-stallion-farms-ebf-mares-handicap-hurdle-runner-8"><th scope="row"><strong>Louve Dirlande</strong><div class="mini">Improving</div></th><td class="companion-ability"><strong>-4</strong><div class="mini">Below field</div></td><td><span class="badge badge-pace badge-unclear">Unclear</span></td><td>Neutral setup<div class="mini">Neutral</div></td><td><span class="badge badge-class badge-no-class-data">No class data</span><div class="mini">No recent class line</div></td><td>Improving (+15)</td><td>Weaker (104)</td><td><span class="badge badge-threat badge-fair">Fair</span></td><td><span class="badge badge-finish badge-weak-finisher">Weak finisher</span></td><td><span class="badge badge-heat badge-steady">Steady</span></td></tr>
+</tbody>
+</table></div>
+</div>
+</details><details class="factor-compare"><summary><span>Compare runners by factor</span><span class="compare-sub">All 9 runners · sort or focus on one metric</span></summary><div class="compare-inner">
+<div class="compare-control"><label>Focus on <select class="factor-focus"><option value="all">All factors</option>
+<option value="0">Form &amp; readiness</option>
+<option value="1">Ability &amp; handicap</option>
+<option value="2">Conditions fit</option>
+<option value="3">Connections &amp; pedigree</option>
+<option value="4">Pace &amp; tactics</option>
+<option value="5">Draw &amp; track bias</option>
+<option value="6">Changes today</option>
+<option value="7">Horse profile</option>
+<option value="8">Field &amp; competition</option>
+</select></label><span>Click a heading to sort runners by that relative score.</span></div><p class="table-scroll-hint">Swipe across to compare factors.</p><div aria-label="Factor score table" class="factor-matrix-scroll" role="region" tabindex="0"><table class="factor-matrix"><thead><tr><th class="matrix-rank"><button class="matrix-sort" data-column="rank" type="button">Rank ↕</button></th><th class="matrix-horse">Horse</th><th class="factor-total-col"><button class="matrix-sort" data-column="factor" type="button">Factor Score ↕</button></th>
+<th class="metric-col metric-0"><button class="matrix-sort" data-column="0" type="button">Form &amp; readiness ↕</button></th>
+<th class="metric-col metric-1"><button class="matrix-sort" data-column="1" type="button">Ability &amp; handicap ↕</button></th>
+<th class="metric-col metric-2"><button class="matrix-sort" data-column="2" type="button">Conditions fit ↕</button></th>
+<th class="metric-col metric-3"><button class="matrix-sort" data-column="3" type="button">Connections &amp; pedigree ↕</button></th>
+<th class="metric-col metric-4"><button class="matrix-sort" data-column="4" type="button">Pace &amp; tactics ↕</button></th>
+<th class="metric-col metric-5"><button class="matrix-sort" data-column="5" type="button">Draw &amp; track bias ↕</button></th>
+<th class="metric-col metric-6"><button class="matrix-sort" data-column="6" type="button">Changes today ↕</button></th>
+<th class="metric-col metric-7"><button class="matrix-sort" data-column="7" type="button">Horse profile ↕</button></th>
+<th class="metric-col metric-8"><button class="matrix-sort" data-column="8" type="button">Field &amp; competition ↕</button></th>
+</tr></thead><tbody>
+<tr data-factor-score="71" data-rank="1"><td class="matrix-rank">#1</td><th class="matrix-horse">Alliteration</th><td class="factor-total-col" data-score="71" style="--level:71%"><span class="matrix-value">71</span></td>
+<td class="metric-col metric-0" data-score="22" style="--level:22%"><span class="matrix-value">22</span></td>
+<td class="metric-col metric-1" data-score="67" style="--level:67%"><span class="matrix-value">67</span></td>
+<td class="metric-col metric-2" data-score="89" style="--level:89%"><span class="matrix-value">89</span></td>
+<td class="metric-col metric-3" data-score="81" style="--level:81%"><span class="matrix-value">81</span></td>
+<td class="metric-col metric-4" data-score="56" style="--level:56%"><span class="matrix-value">56</span></td>
+<td class="metric-col metric-5" data-score="52" style="--level:52%"><span class="matrix-value">52</span></td>
+<td class="metric-col metric-6" data-score="83" style="--level:83%"><span class="matrix-value">83</span></td>
+<td class="metric-col metric-7" data-score="93" style="--level:93%"><span class="matrix-value">93</span></td>
+<td class="metric-col metric-8" data-score="100" style="--level:100%"><span class="matrix-value">100</span></td>
+</tr>
+<tr data-factor-score="55" data-rank="2"><td class="matrix-rank">#2</td><th class="matrix-horse">Kelya</th><td class="factor-total-col" data-score="55" style="--level:55%"><span class="matrix-value">55</span></td>
+<td class="metric-col metric-0" data-score="56" style="--level:56%"><span class="matrix-value">56</span></td>
+<td class="metric-col metric-1" data-score="41" style="--level:41%"><span class="matrix-value">41</span></td>
+<td class="metric-col metric-2" data-score="67" style="--level:67%"><span class="matrix-value">67</span></td>
+<td class="metric-col metric-3" data-score="70" style="--level:70%"><span class="matrix-value">70</span></td>
+<td class="metric-col metric-4" data-score="70" style="--level:70%"><span class="matrix-value">70</span></td>
+<td class="metric-col metric-5" data-score="37" style="--level:37%"><span class="matrix-value">37</span></td>
+<td class="metric-col metric-6" data-score="33" style="--level:33%"><span class="matrix-value">33</span></td>
+<td class="metric-col metric-7" data-score="74" style="--level:74%"><span class="matrix-value">74</span></td>
+<td class="metric-col metric-8" data-score="44" style="--level:44%"><span class="matrix-value">44</span></td>
+</tr>
+<tr data-factor-score="53" data-rank="3"><td class="matrix-rank">#3</td><th class="matrix-horse">Mystical Goddess</th><td class="factor-total-col" data-score="53" style="--level:53%"><span class="matrix-value">53</span></td>
+<td class="metric-col metric-0" data-score="41" style="--level:41%"><span class="matrix-value">41</span></td>
+<td class="metric-col metric-1" data-score="93" style="--level:93%"><span class="matrix-value">93</span></td>
+<td class="metric-col metric-2" data-score="37" style="--level:37%"><span class="matrix-value">37</span></td>
+<td class="metric-col metric-3" data-score="96" style="--level:96%"><span class="matrix-value">96</span></td>
+<td class="metric-col metric-4" data-score="22" style="--level:22%"><span class="matrix-value">22</span></td>
+<td class="metric-col metric-5" data-score="30" style="--level:30%"><span class="matrix-value">30</span></td>
+<td class="metric-col metric-6" data-score="50" style="--level:50%"><span class="matrix-value">50</span></td>
+<td class="metric-col metric-7" data-score="37" style="--level:37%"><span class="matrix-value">37</span></td>
+<td class="metric-col metric-8" data-score="70" style="--level:70%"><span class="matrix-value">70</span></td>
+</tr>
+<tr data-factor-score="64" data-rank="4"><td class="matrix-rank">#4</td><th class="matrix-horse">She Was The One</th><td class="factor-total-col" data-score="64" style="--level:64%"><span class="matrix-value">64</span></td>
+<td class="metric-col metric-0" data-score="67" style="--level:67%"><span class="matrix-value">67</span></td>
+<td class="metric-col metric-1" data-score="96" style="--level:96%"><span class="matrix-value">96</span></td>
+<td class="metric-col metric-2" data-score="11" style="--level:11%"><span class="matrix-value">11</span></td>
+<td class="metric-col metric-3" data-score="19" style="--level:19%"><span class="matrix-value">19</span></td>
+<td class="metric-col metric-4" data-score="81" style="--level:81%"><span class="matrix-value">81</span></td>
+<td class="metric-col metric-5" data-score="52" style="--level:52%"><span class="matrix-value">52</span></td>
+<td class="metric-col metric-6" data-score="94" style="--level:94%"><span class="matrix-value">94</span></td>
+<td class="metric-col metric-7" data-score="78" style="--level:78%"><span class="matrix-value">78</span></td>
+<td class="metric-col metric-8" data-score="78" style="--level:78%"><span class="matrix-value">78</span></td>
+</tr>
+<tr data-factor-score="61" data-rank="5"><td class="matrix-rank">#5</td><th class="matrix-horse">Mystic Malina</th><td class="factor-total-col" data-score="61" style="--level:61%"><span class="matrix-value">61</span></td>
+<td class="metric-col metric-0" data-score="96" style="--level:96%"><span class="matrix-value">96</span></td>
+<td class="metric-col metric-1" data-score="19" style="--level:19%"><span class="matrix-value">19</span></td>
+<td class="metric-col metric-2" data-score="70" style="--level:70%"><span class="matrix-value">70</span></td>
+<td class="metric-col metric-3" data-score="30" style="--level:30%"><span class="matrix-value">30</span></td>
+<td class="metric-col metric-4" data-score="89" style="--level:89%"><span class="matrix-value">89</span></td>
+<td class="metric-col metric-5" data-score="100" style="--level:100%"><span class="matrix-value">100</span></td>
+<td class="metric-col metric-6" data-score="72" style="--level:72%"><span class="matrix-value">72</span></td>
+<td class="metric-col metric-7" data-score="37" style="--level:37%"><span class="matrix-value">37</span></td>
+<td class="metric-col metric-8" data-score="37" style="--level:37%"><span class="matrix-value">37</span></td>
+</tr>
+<tr data-factor-score="55" data-rank="6"><td class="matrix-rank">#6</td><th class="matrix-horse">Crecora Hills</th><td class="factor-total-col" data-score="55" style="--level:55%"><span class="matrix-value">55</span></td>
+<td class="metric-col metric-0" data-score="26" style="--level:26%"><span class="matrix-value">26</span></td>
+<td class="metric-col metric-1" data-score="15" style="--level:15%"><span class="matrix-value">15</span></td>
+<td class="metric-col metric-2" data-score="56" style="--level:56%"><span class="matrix-value">56</span></td>
+<td class="metric-col metric-3" data-score="85" style="--level:85%"><span class="matrix-value">85</span></td>
+<td class="metric-col metric-4" data-score="93" style="--level:93%"><span class="matrix-value">93</span></td>
+<td class="metric-col metric-5" data-score="81" style="--level:81%"><span class="matrix-value">81</span></td>
+<td class="metric-col metric-6" data-score="72" style="--level:72%"><span class="matrix-value">72</span></td>
+<td class="metric-col metric-7" data-score="26" style="--level:26%"><span class="matrix-value">26</span></td>
+<td class="metric-col metric-8" data-score="41" style="--level:41%"><span class="matrix-value">41</span></td>
+</tr>
+<tr data-factor-score="55" data-rank="7"><td class="matrix-rank">#7</td><th class="matrix-horse">Cathryns Ruby</th><td class="factor-total-col" data-score="55" style="--level:55%"><span class="matrix-value">55</span></td>
+<td class="metric-col metric-0" data-score="93" style="--level:93%"><span class="matrix-value">93</span></td>
+<td class="metric-col metric-1" data-score="59" style="--level:59%"><span class="matrix-value">59</span></td>
+<td class="metric-col metric-2" data-score="93" style="--level:93%"><span class="matrix-value">93</span></td>
+<td class="metric-col metric-3" data-score="56" style="--level:56%"><span class="matrix-value">56</span></td>
+<td class="metric-col metric-4" data-score="37" style="--level:37%"><span class="matrix-value">37</span></td>
+<td class="metric-col metric-5" data-score="44" style="--level:44%"><span class="matrix-value">44</span></td>
+<td class="metric-col metric-6" data-score="61" style="--level:61%"><span class="matrix-value">61</span></td>
+<td class="metric-col metric-7" data-score="11" style="--level:11%"><span class="matrix-value">11</span></td>
+<td class="metric-col metric-8" data-score="41" style="--level:41%"><span class="matrix-value">41</span></td>
+</tr>
+<tr data-factor-score="39" data-rank="8"><td class="matrix-rank">#8</td><th class="matrix-horse">Louve Dirlande</th><td class="factor-total-col" data-score="39" style="--level:39%"><span class="matrix-value">39</span></td>
+<td class="metric-col metric-0" data-score="59" style="--level:59%"><span class="matrix-value">59</span></td>
+<td class="metric-col metric-1" data-score="37" style="--level:37%"><span class="matrix-value">37</span></td>
+<td class="metric-col metric-2" data-score="33" style="--level:33%"><span class="matrix-value">33</span></td>
+<td class="metric-col metric-3" data-score="33" style="--level:33%"><span class="matrix-value">33</span></td>
+<td class="metric-col metric-4" data-score="11" style="--level:11%"><span class="matrix-value">11</span></td>
+<td class="metric-col metric-5" data-score="70" style="--level:70%"><span class="matrix-value">70</span></td>
+<td class="metric-col metric-6" data-score="22" style="--level:22%"><span class="matrix-value">22</span></td>
+<td class="metric-col metric-7" data-score="70" style="--level:70%"><span class="matrix-value">70</span></td>
+<td class="metric-col metric-8" data-score="15" style="--level:15%"><span class="matrix-value">15</span></td>
+</tr>
+<tr data-factor-score="47" data-rank="9"><td class="matrix-rank">#9</td><th class="matrix-horse">Sopelana</th><td class="factor-total-col" data-score="47" style="--level:47%"><span class="matrix-value">47</span></td>
+<td class="metric-col metric-0" data-score="41" style="--level:41%"><span class="matrix-value">41</span></td>
+<td class="metric-col metric-1" data-score="74" style="--level:74%"><span class="matrix-value">74</span></td>
+<td class="metric-col metric-2" data-score="44" style="--level:44%"><span class="matrix-value">44</span></td>
+<td class="metric-col metric-3" data-score="30" style="--level:30%"><span class="matrix-value">30</span></td>
+<td class="metric-col metric-4" data-score="41" style="--level:41%"><span class="matrix-value">41</span></td>
+<td class="metric-col metric-5" data-score="33" style="--level:33%"><span class="matrix-value">33</span></td>
+<td class="metric-col metric-6" data-score="11" style="--level:11%"><span class="matrix-value">11</span></td>
+<td class="metric-col metric-7" data-score="74" style="--level:74%"><span class="matrix-value">74</span></td>
+<td class="metric-col metric-8" data-score="74" style="--level:74%"><span class="matrix-value">74</span></td>
+</tr>
+</tbody></table></div><div class="compare-note">0–100 compares runners within this race. It is not a win probability.</div></div></details>
+
+</div></section><nav aria-label="Previous and next races" class="adjacent-races"><a href="cork-1-00.html">
+<small>← Previous race</small>
+<span>Cork · 1:00</span>
+</a><a href="cork-2-10.html">
+<small>Next race →</small>
+<span>Cork · 2:10</span>
+</a></nav></main><script defer="" src="../../../assets/js/combined-report.js?v=3fa3dc79340c"></script></body></html>
