@@ -1,0 +1,384 @@
+.combined-report {
+  --surface: #fff;
+  --paper: #f5f4ed;
+  --rule: #d9e3dd;
+  --accent: #006963;
+  --ink: #162e2c;
+  --muted: #50645f;
+  --dark: #102f2e;
+  --gold: #e8c986;
+  background: var(--paper);
+  overflow-x: visible;
+}
+
+.combined-report :focus-visible { outline: 3px solid #007b73; outline-offset: 3px; }
+.combined-report [hidden] { display: none !important; }
+.combined-report main { max-width: 1340px; padding: 18px 26px 36px; }
+.combined-report a { color: var(--accent); }
+.combined-report button, .combined-report select { font: inherit; }
+.combined-report button { cursor: pointer; }
+.field-heading h3, .race-context-body h3 { font-family: inherit; font-size: .94rem; font-weight: 700; }
+
+.combined-masthead { color: #fff; background: var(--dark); border-bottom: 4px solid var(--gold); }
+.masthead-inner {
+  max-width: 1340px;
+  margin: 0 auto;
+  padding: 28px 26px 36px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: 22px;
+}
+.masthead-inner .masthead-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  color: var(--gold);
+  font: 700 1.15rem/1 "IBM Plex Serif", Georgia, serif;
+  text-decoration: none;
+}
+.masthead-brand img { object-fit: contain; }
+.edition-date { color: #dce9e3; font-size: .9rem; }
+.masthead-inner h1 {
+  grid-column: 1;
+  margin: 17px 0 0;
+  font: 500 clamp(2.45rem, 5vw, 4.65rem)/1.07 "IBM Plex Serif", Georgia, serif;
+  letter-spacing: -.05em;
+}
+.edition-count { align-self: end; padding-bottom: 5px; color: #dce9e3; font-size: .95rem; }
+.edition-count span { padding-inline: 5px; color: var(--gold); }
+
+.race-navigation {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 9px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  box-shadow: 0 3px 14px #14372b14;
+}
+.navigation-label { padding-inline: 8px 3px; color: var(--muted); font-size: .84rem; font-weight: 700; }
+.race-navigation select, .race-navigation button, .race-navigation .report-top, .report-filters button,
+.report-filters select, .field-columns {
+  min-height: 44px;
+  border: 1px solid #b9cbc2;
+  border-radius: 8px;
+  color: var(--ink);
+  background: #fff;
+}
+.race-navigation select, .report-filters select { width: 100%; padding: 8px; }
+.race-navigation select, .report-filters select, .factor-focus { font-size: 1rem; }
+.race-navigation button, .report-filters button, .field-columns { padding: 8px 13px; font-weight: 700; }
+#filter-trigger { color: var(--accent); background: #e8f4ec; border-color: #b7d7ca; }
+#active-filter-count { margin-inline-start: 4px; font-variant-numeric: tabular-nums; }
+.race-navigation .report-top {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  font-size: 1.14rem;
+  text-decoration: none;
+}
+.individual-race .race-navigation { grid-template-columns: auto minmax(0, 1fr) auto; }
+.report-meetings {
+  display: grid;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 7px;
+  font-size: .85rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.report-meetings:hover { text-decoration: underline; }
+.individual-race .masthead-inner { padding-block: 15px 20px; }
+.individual-race .masthead-inner h1 { margin-top: 8px; font-size: clamp(1.7rem, 3.8vw, 2.85rem); }
+
+.meeting-tabs { display: flex; flex-wrap: wrap; gap: 7px; margin: 14px 0 20px; }
+.meeting-tabs a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 5px 12px;
+  border: 1px solid #c9d8cd;
+  border-radius: 20px;
+  background: #eaf2eb;
+  font-size: .85rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.meeting-tabs a:hover { background: #dcece0; }
+.meeting-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+.meeting-card {
+  padding: 17px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  scroll-margin-top: 78px;
+}
+.meeting-card .course-title { margin: 0 0 10px; }
+.meeting-races { padding: 0; margin: 0; list-style: none; }
+.index-race { border-top: 1px solid var(--rule); }
+.index-race a {
+  display: grid;
+  grid-template-columns: minmax(48px, auto) minmax(0, 1fr) auto;
+  align-items: center;
+  min-height: 50px;
+  gap: 10px;
+  padding: 7px 4px;
+  color: var(--ink);
+  text-decoration: none;
+  line-height: 1.3;
+}
+.index-race a:hover { background: #f0f7f1; }
+.index-race a:focus-visible { outline-offset: -2px; }
+.index-race time { color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
+.index-race a span:first-of-type { overflow-wrap: anywhere; }
+.race-arrow { padding-inline: 5px; color: var(--accent); font-weight: 700; }
+.adjacent-races { display: flex; justify-content: space-between; gap: 8px; }
+.adjacent-races a {
+  min-height: 48px;
+  padding: 8px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 9px;
+  color: var(--ink);
+  background: #fff;
+  text-decoration: none;
+}
+.adjacent-races a:hover { border-color: var(--accent); }
+.adjacent-races a small { display: block; color: var(--accent); font-weight: 700; }
+
+.report-filters {
+  width: min(520px, calc(100% - 24px));
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  box-shadow: 0 20px 70px #102f2e55;
+}
+.report-filters[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+.report-filters::backdrop { background: #0c2626a8; }
+.report-filters-open { overflow: hidden; overscroll-behavior: none; }
+.report-filters.report-filters-inline { position: static; width: 100%; max-height: none; margin-block: 10px; }
+.filter-header, .filter-footer { display: flex; align-items: center; gap: 9px; padding: 12px 16px; }
+.filter-header { justify-content: space-between; border-bottom: 1px solid var(--rule); }
+.filter-header h2 { margin: 0; font-size: 1.3rem; }
+.report-filters .filter-close { min-width: 44px; padding: 0; font-size: 1.55rem; line-height: 1; }
+.filter-scroll { min-height: 0; padding: 16px; overflow-y: auto; overscroll-behavior: contain; }
+.filter-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.filter-field label { display: block; margin-bottom: 4px; font-size: .81rem; font-weight: 700; }
+.filter-consensus { min-width: 0; margin: 16px 0 0; padding: 8px 10px 12px; border: 1px solid var(--rule); border-radius: 8px; }
+.filter-consensus legend { padding-inline: 5px; font-size: .84rem; font-weight: 700; }
+.filter-consensus label { display: inline-flex; min-height: 44px; align-items: center; gap: 5px; margin-right: 10px; }
+.filter-consensus input { width: 17px; height: 17px; accent-color: var(--accent); }
+.filter-consensus .consensus-mode-label { display: flex; min-height: 0; margin: 4px 0; font-size: .81rem; font-weight: 700; }
+.filter-footer { border-top: 1px solid var(--rule); }
+#filtered-race-count { flex: 1; color: var(--muted); font-size: .86rem; font-weight: 600; }
+.report-filters .filter-done { min-width: 74px; border-color: var(--accent); color: #fff; background: var(--accent); }
+#no-races-message { padding: 18px 0; color: var(--ink); }
+
+.combined-report .highlight-key { margin: 14px 0 0; }
+.combined-report .course-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px 18px;
+  margin: 25px 0 12px;
+  color: var(--ink);
+  font-size: clamp(1.38rem, 3vw, 2rem);
+}
+.course-title span { font: 600 .82rem/1.2 "IBM Plex Sans", system-ui, sans-serif; color: var(--muted); }
+.combined-report .race { min-width: 0; margin-bottom: 14px; scroll-margin-top: 78px; }
+.combined-report .race-page {
+  padding: 18px;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.combined-race-head { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 13px; }
+.race-off {
+  align-self: start;
+  padding: 7px 10px;
+  border-radius: 8px;
+  color: #fff;
+  background: var(--dark);
+  font-size: .94rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.combined-race-title h2 {
+  margin: 0 0 4px;
+  overflow-wrap: anywhere;
+  font: 700 clamp(1.14rem, 2.4vw, 1.5rem)/1.18 "IBM Plex Serif", Georgia, serif;
+}
+.race-conditions { color: var(--muted); font-size: .82rem; line-height: 1.45; }
+.race-top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 10px; }
+.race-context-link { display: inline-flex; min-height: 44px; align-items: center; font-size: .83rem; font-weight: 700; }
+.combined-report .overall-confidence-panel {
+  width: fit-content;
+  margin: 0;
+  padding: 5px 10px;
+  border-width: 1px;
+  border-radius: 8px;
+  background: #edf7f1;
+}
+.combined-report .overall-confidence-panel.unavailable { background: var(--warning-bg); }
+.combined-report .confidence-rating { font-family: inherit; font-size: 1.04rem; }
+.combined-report .summary-line { font-size: .88rem; line-height: 1.4; }
+.field-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 17px; }
+.field-heading h3 { margin: 0; }
+.field-columns { color: var(--accent); }
+.combined-report .table-wrap { min-width: 0; border-color: var(--rule); border-radius: 9px; }
+.combined-report .field-table th, .combined-report .field-table td { padding: 8px 7px; vertical-align: middle; }
+.combined-report .field-table th { background: #edf4ee; color: #263f35; }
+.combined-report .field-table td { font-variant-numeric: tabular-nums; }
+.combined-report .field-table td:first-child, .combined-report .field-factor-score { font-weight: 700; }
+.combined-report .field-factor-sort { color: var(--accent); }
+.combined-report .field-table .horse-col, .combined-report .field-table .conn-col { min-width: 125px; }
+.combined-report .runner-link { color: var(--ink); font-weight: 700; text-decoration: underline dotted #729c92; text-underline-offset: 3px; }
+.combined-report .runner-link:hover { color: var(--accent); text-decoration-style: solid; }
+.historical-profile small { color: var(--muted); }
+.wp-values span { white-space: nowrap; }
+.race-context, .combined-report .factor-compare {
+  min-width: 0;
+  margin: 9px 0 0;
+  border: 1px solid var(--rule);
+  border-radius: 9px;
+  background: #f7faf6;
+}
+.race-context { scroll-margin-top: 78px; }
+.race-context > summary, .combined-report .factor-compare > summary, .runner-note > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+  min-height: 48px;
+  padding: 10px 12px;
+  color: var(--ink);
+  cursor: pointer;
+  font-weight: 700;
+  list-style: none;
+}
+.race-context > summary::-webkit-details-marker, .runner-note > summary::-webkit-details-marker { display: none; }
+.race-context > summary::after, .combined-report .factor-compare > summary::after, .runner-note > summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  margin: -4px 3px 0 0;
+  border: solid var(--accent);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.race-context[open] > summary::after, .combined-report .factor-compare[open] > summary::after, .runner-note[open] > summary::after {
+  margin-top: 4px;
+  transform: rotate(225deg);
+}
+.combined-report .factor-compare > summary::before, .combined-report .factor-compare[open] > summary::before { content: none; }
+.race-context > summary small { display: block; margin-top: 3px; color: var(--muted); font-size: .76rem; font-weight: 400; }
+.combined-report .factor-compare .compare-sub { margin-inline-start: auto; }
+.race-context-body { padding: 13px 12px; border-top: 1px solid var(--rule); }
+.race-context-body h3 { margin-bottom: 8px; }
+.companion-overview { margin-bottom: 16px; }
+.race-summary-grid, .pace-map, .runner-notes { display: grid; gap: 7px; }
+.race-summary-grid { grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); }
+.summary-chip, .pace-lane { min-width: 0; padding: 8px; border: 1px solid var(--rule); border-radius: 7px; background: #fff; }
+.summary-chip .label, .pace-lane-label { display: block; margin-bottom: 3px; color: var(--muted); font-size: .7rem; font-weight: 700; }
+.summary-chip strong { display: block; font-size: .88rem; overflow-wrap: anywhere; }
+.summary-chip .note, .summary-strip, .mini { color: var(--muted); font-size: .79rem; line-height: 1.35; }
+.summary-strip { margin: 8px 0; }
+.pace-map-block { margin: 12px 0; }
+.pace-map-title { margin-bottom: 6px; font-size: .84rem; font-weight: 700; }
+.pace-map { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.pace-lane-runners { display: grid; gap: 4px; }
+.pace-chip {
+  padding: 4px 5px;
+  border-radius: 5px;
+  color: #215447;
+  background: #edf4ee;
+  font-size: .8rem;
+  overflow-wrap: anywhere;
+}
+.pace-chip-empty { color: var(--muted); }
+.runner-notes { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+.runner-note { min-width: 0; border: 1px solid var(--rule); border-radius: 8px; background: #fff; scroll-margin-top: 78px; }
+.runner-note-name { min-width: 0; overflow-wrap: anywhere; }
+.runner-note:target { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.runner-note .mini { margin-top: 3px; font-weight: 400; }
+.runner-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 9px 11px 12px;
+  border-top: 1px solid var(--rule);
+}
+.runner-metrics dt { margin-bottom: 3px; color: var(--muted); font-size: .73rem; font-weight: 700; }
+.runner-metrics dd { margin: 0; font-size: .83rem; overflow-wrap: anywhere; }
+.runner-metrics .badge {
+  display: inline-block;
+  padding: 3px 6px;
+  border-radius: 5px;
+  color: #214a40;
+  background: #e8f0e9;
+  font-weight: 700;
+}
+.runner-metrics .badge-likely-leader, .runner-metrics .badge-strong-finisher, .runner-metrics .badge-hot { background: #dff3ec; }
+.runner-metrics .badge-possible-leader, .runner-metrics .badge-class-dropper, .runner-metrics .badge-finishes-well { background: #fff1d6; }
+.runner-metrics .badge-hold-up, .runner-metrics .badge-weak-finisher, .runner-metrics .badge-quiet { background: #f4e3e3; }
+.combined-footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 15px 0 0; font-size: .84rem; }
+
+@media (max-width: 770px) {
+  .combined-report main { padding: 12px 10px 24px; }
+  .masthead-inner { padding: 17px 14px 21px; gap: 7px; }
+  .masthead-inner h1 { margin-top: 7px; grid-column: 1 / -1; }
+  .edition-date { justify-self: end; font-size: .77rem; }
+  .edition-count { grid-column: 1 / -1; padding: 0; font-size: .86rem; }
+  .race-navigation { grid-template-columns: minmax(0, 1fr) auto auto; padding: 6px; gap: 6px; }
+  .meeting-cards { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .meeting-card { padding: 12px; }
+  .index-race a { font-size: .88rem; }
+  .navigation-label { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
+  .combined-report .race-page { padding: 11px; }
+  .combined-race-head { gap: 8px; }
+  .race-off { padding: 5px 7px; }
+  .field-columns { display: inline-block; font-size: .82rem; }
+  .combined-report .field-table th, .combined-report .field-table td { padding: 6px 5px; }
+  .combined-report .table-wrap.is-compact .full-column { display: none; }
+  .combined-report .table-wrap.is-compact .field-table { table-layout: fixed; }
+  .combined-report .table-wrap.is-compact .field-table th { font-size: .69rem; }
+  .combined-report .table-wrap.is-compact .field-table td { white-space: normal; font-size: .76rem; }
+  .combined-report .table-wrap.is-compact th:nth-child(1) { width: 11%; }
+  .combined-report .table-wrap.is-compact th:nth-child(2) { width: 37%; }
+  .combined-report .table-wrap.is-compact th:nth-child(10) { width: 19%; }
+  .combined-report .table-wrap.is-compact .runner-link { overflow-wrap: anywhere; }
+  .combined-report .table-wrap.is-compact .historical-profile small { display: none; }
+  .combined-report .table-wrap.is-compact .wp-values { display: grid; }
+  .combined-report .table-wrap.is-compact .wp-divider { display: none; }
+  .combined-report .table-wrap.is-compact .runner-flag { margin-inline-start: 0; font-size: .6rem; }
+  .combined-report .table-wrap:not(.is-compact) .field-table { min-width: 930px; }
+  .combined-report .table-wrap:not(.is-compact) .field-table :is(th, td):nth-child(2) {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: #f0f7f2;
+    box-shadow: 2px 0 var(--rule);
+  }
+  .combined-report .factor-compare > summary { justify-content: flex-start; }
+  .combined-report .factor-compare > summary::after { margin-left: auto; }
+  .combined-report .factor-compare .compare-sub { display: none; }
+  .pace-map { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .runner-notes { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (min-width: 771px) { .field-columns { display: none; } }
+@media (max-width: 390px) {
+  .race-summary-grid, .pace-map, .runner-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
